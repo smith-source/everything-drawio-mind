@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2024-01-15T12:00:00.000Z" version="21.0.0">
+  <diagram name="美化示例" id="styling-example">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- 标题 -->
+        <mxCell id="title" value="&lt;b&gt;系统架构图&lt;/b&gt;" vertex="1" parent="1"
+          style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1f2937;">
+          <mxGeometry x="300" y="80" width="200" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- 用户层卡片 -->
+        <mxCell id="user-card" value="" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#e5e7eb;shadow=1;">
+          <mxGeometry x="120" y="160" width="160" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="user-title" value="用户层" vertex="1" parent="1"
+          style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#3b82f6;">
+          <mxGeometry x="120" y="170" width="160" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="web-user" value="Web用户" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontColor=#1e40af;fontSize=12;align=center;">
+          <mxGeometry x="140" y="210" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mobile-user" value="移动端用户" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontColor=#1e40af;fontSize=12;align=center;">
+          <mxGeometry x="140" y="260" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="admin-user" value="管理员" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;fontColor=#92400e;fontSize=12;align=center;">
+          <mxGeometry x="140" y="310" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- 服务层卡片 -->
+        <mxCell id="service-card" value="" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#e5e7eb;shadow=1;">
+          <mxGeometry x="360" y="160" width="160" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="service-title" value="服务层" vertex="1" parent="1"
+          style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#10b981;">
+          <mxGeometry x="360" y="170" width="160" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="api-gateway" value="API网关" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#10b981;fontColor=#065f46;fontSize=12;align=center;">
+          <mxGeometry x="380" y="210" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="user-service" value="用户服务" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#10b981;fontColor=#065f46;fontSize=12;align=center;">
+          <mxGeometry x="380" y="260" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="order-service" value="订单服务" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#10b981;fontColor=#065f46;fontSize=12;align=center;">
+          <mxGeometry x="380" y="310" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- 数据层卡片 -->
+        <mxCell id="data-card" value="" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#e5e7eb;shadow=1;">
+          <mxGeometry x="600" y="160" width="160" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="data-title" value="数据层" vertex="1" parent="1"
+          style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#8b5cf6;">
+          <mxGeometry x="600" y="170" width="160" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mysql" value="MySQL" vertex="1" parent="1"
+          style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ede9fe;strokeColor=#8b5cf6;fontColor=#5b21b6;fontSize=12;align=center;">
+          <mxGeometry x="620" y="210" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="redis" value="Redis" vertex="1" parent="1"
+          style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ede9fe;strokeColor=#8b5cf6;fontColor=#5b21b6;fontSize=12;align=center;">
+          <mxGeometry x="620" y="270" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- 连接线 -->
+        <mxCell id="conn1" edge="1" parent="1" source="user-card" target="service-card"
+          style="endArrow=classic;html=1;strokeColor=#9ca3af;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="conn2" edge="1" parent="1" source="service-card" target="data-card"
+          style="endArrow=classic;html=1;strokeColor=#9ca3af;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- 图例 -->
+        <mxCell id="legend-bg" value="" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#e5e7eb;">
+          <mxGeometry x="120" y="420" width="640" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend-title" value="图例：" vertex="1" parent="1"
+          style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#374151;">
+          <mxGeometry x="130" y="435" width="50" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend-user" value="用户访问" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontColor=#1e40af;fontSize=11;align=center;">
+          <mxGeometry x="190" y="435" width="80" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend-service" value="业务服务" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#10b981;fontColor=#065f46;fontSize=11;align=center;">
+          <mxGeometry x="290" y="435" width="80" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend-data" value="数据存储" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#8b5cf6;fontColor=#5b21b6;fontSize=11;align=center;">
+          <mxGeometry x="390" y="435" width="80" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend-admin" value="管理操作" vertex="1" parent="1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;fontColor=#92400e;fontSize=11;align=center;">
+          <mxGeometry x="490" y="435" width="80" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
