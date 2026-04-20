@@ -1,0 +1,276 @@
+digraph AI_Development_Challenges {
+    // 图的基本属性
+    rankdir=TB;              // 从上到下布局
+    splines=true;            // 曲线边
+    overlap=false;           // 避免节点重叠
+    fontname="Microsoft YaHei, SimHei, sans-serif";
+    fontsize=14;
+    bgcolor="#fafafa";
+    margin=20;
+
+    // 节点默认样式
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Microsoft YaHei, SimHei, sans-serif",
+        fontsize=12,
+        margin="0.3,0.15"
+    ];
+
+    // 边默认样式
+    edge [
+        color="#666666",
+        arrowhead=vee,
+        arrowsize=0.8,
+        fontname="Microsoft YaHei, SimHei, sans-serif",
+        fontsize=10
+    ];
+
+    // ========== 根节点 ==========
+    Root [
+        label="人工智能发展\n关键挑战与应对",
+        shape=ellipse,
+        fillcolor="#1976d2",
+        fontcolor="#ffffff",
+        fontsize=16,
+        width=3,
+        height=1.2,
+        style="filled,rounded,bold"
+    ];
+
+    // ========== 第一层：核心维度 ==========
+    Tech_Risk [
+        label="技术伦理风险",
+        fillcolor="#e3f2fd",
+        color="#1565c0",
+        fontcolor="#0d47a1",
+        penwidth=2
+    ];
+
+    Social_Impact [
+        label="社会经济影响",
+        fillcolor="#fff3e0",
+        color="#ef6c00",
+        fontcolor="#e65100",
+        penwidth=2
+    ];
+
+    Solution [
+        label="平衡发展路径",
+        fillcolor="#e8f5e9",
+        color="#2e7d32",
+        fontcolor="#1b5e20",
+        penwidth=2
+    ];
+
+    // ========== 第二层：具体要点 ==========
+    // 技术伦理风险子项
+    Bias [
+        label="算法偏见隐患",
+        fillcolor="#bbdefb",
+        color="#1976d2"
+    ];
+
+    Privacy [
+        label="数据隐私威胁",
+        fillcolor="#bbdefb",
+        color="#1976d2"
+    ];
+
+    // 社会经济影响子项
+    Employment [
+        label="就业结构冲击",
+        fillcolor="#ffe0b2",
+        color="#f57c00"
+    ];
+
+    Ethics_Lag [
+        label="伦理框架滞后",
+        fillcolor="#ffe0b2",
+        color="#f57c00"
+    ];
+
+    // 平衡发展路径子项
+    Tech_Governance [
+        label="技术治理",
+        fillcolor="#c8e6c9",
+        color="#388e3c"
+    ];
+
+    Social_Adapt [
+        label="社会适应",
+        fillcolor="#c8e6c9",
+        color="#388e3c"
+    ];
+
+    // ========== 第三层：支撑细节 ==========
+    // 算法偏见细节
+    Bias_D1 [
+        label="训练数据偏差\n导致系统性歧视",
+        fillcolor="#e3f2fd",
+        color="#64b5f6",
+        fontsize=10,
+        shape=note
+    ];
+
+    Bias_D2 [
+        label="决策透明度不足\n引发信任危机",
+        fillcolor="#e3f2fd",
+        color="#64b5f6",
+        fontsize=10,
+        shape=note
+    ];
+
+    // 数据隐私细节
+    Privacy_D1 [
+        label="大规模数据采集\n边界模糊",
+        fillcolor="#e3f2fd",
+        color="#64b5f6",
+        fontsize=10,
+        shape=note
+    ];
+
+    Privacy_D2 [
+        label="个人信息滥用\n风险加剧",
+        fillcolor="#e3f2fd",
+        color="#64b5f6",
+        fontsize=10,
+        shape=note
+    ];
+
+    // 就业冲击细节
+    Emp_D1 [
+        label="重复性劳动岗位\n替代加速",
+        fillcolor="#fff8e1",
+        color="#ffb74d",
+        fontsize=10,
+        shape=note
+    ];
+
+    Emp_D2 [
+        label="新型职业形态\n尚未成熟",
+        fillcolor="#fff8e1",
+        color="#ffb74d",
+        fontsize=10,
+        shape=note
+    ];
+
+    // 伦理滞后细节
+    Ethics_D1 [
+        label="技术发展速度\n超越法规制定",
+        fillcolor="#fff8e1",
+        color="#ffb74d",
+        fontsize=10,
+        shape=note
+    ];
+
+    Ethics_D2 [
+        label="全球治理标准\n缺乏共识",
+        fillcolor="#fff8e1",
+        color="#ffb74d",
+        fontsize=10,
+        shape=note
+    ];
+
+    // 技术治理细节
+    Gov_D1 [
+        label="建立算法审计机制",
+        fillcolor="#e8f5e9",
+        color="#81c784",
+        fontsize=10,
+        shape=note
+    ];
+
+    Gov_D2 [
+        label="推行隐私计算技术",
+        fillcolor="#e8f5e9",
+        color="#81c784",
+        fontsize=10,
+        shape=note
+    ];
+
+    // 社会适应细节
+    Adapt_D1 [
+        label="构建终身学习体系",
+        fillcolor="#e8f5e9",
+        color="#81c784",
+        fontsize=10,
+        shape=note
+    ];
+
+    Adapt_D2 [
+        label="完善社会保障缓冲",
+        fillcolor="#e8f5e9",
+        color="#81c784",
+        fontsize=10,
+        shape=note
+    ];
+
+    // ========== 边连接关系 ==========
+    // 根节点到一级维度
+    Root -> Tech_Risk [color="#1565c0", penwidth=2];
+    Root -> Social_Impact [color="#ef6c00", penwidth=2];
+    Root -> Solution [color="#2e7d32", penwidth=2];
+
+    // 技术伦理风险到二级要点
+    Tech_Risk -> Bias [color="#1976d2"];
+    Tech_Risk -> Privacy [color="#1976d2"];
+
+    // 社会经济影响到二级要点
+    Social_Impact -> Employment [color="#f57c00"];
+    Social_Impact -> Ethics_Lag [color="#f57c00"];
+
+    // 平衡发展路径到二级要点
+    Solution -> Tech_Governance [color="#388e3c"];
+    Solution -> Social_Adapt [color="#388e3c"];
+
+    // 算法偏见到三级细节
+    Bias -> Bias_D1 [color="#64b5f6", style=dashed];
+    Bias -> Bias_D2 [color="#64b5f6", style=dashed];
+
+    // 数据隐私到三级细节
+    Privacy -> Privacy_D1 [color="#64b5f6", style=dashed];
+    Privacy -> Privacy_D2 [color="#64b5f6", style=dashed];
+
+    // 就业冲击到三级细节
+    Employment -> Emp_D1 [color="#ffb74d", style=dashed];
+    Employment -> Emp_D2 [color="#ffb74d", style=dashed];
+
+    // 伦理滞后到三级细节
+    Ethics_Lag -> Ethics_D1 [color="#ffb74d", style=dashed];
+    Ethics_Lag -> Ethics_D2 [color="#ffb74d", style=dashed];
+
+    // 技术治理到三级细节
+    Tech_Governance -> Gov_D1 [color="#81c784", style=dashed];
+    Tech_Governance -> Gov_D2 [color="#81c784", style=dashed];
+
+    // 社会适应到三级细节
+    Social_Adapt -> Adapt_D1 [color="#81c784", style=dashed];
+    Social_Adapt -> Adapt_D2 [color="#81c784", style=dashed];
+
+    // ========== 同层级对齐 ==========
+    {
+        rank=same;
+        Tech_Risk; Social_Impact; Solution;
+    }
+
+    {
+        rank=same;
+        Bias; Privacy; Employment; Ethics_Lag; Tech_Governance; Social_Adapt;
+    }
+
+    {
+        rank=same;
+        Bias_D1; Bias_D2; Privacy_D1; Privacy_D2;
+    }
+
+    {
+        rank=same;
+        Emp_D1; Emp_D2; Ethics_D1; Ethics_D2;
+    }
+
+    {
+        rank=same;
+        Gov_D1; Gov_D2; Adapt_D1; Adapt_D2;
+    }
+}

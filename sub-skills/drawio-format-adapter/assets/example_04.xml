@@ -1,130 +1,79 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="2024-01-15T10:00:00.000Z" version="21.0.0">
+<mxfile host="Electron">
   <diagram name="UML类图" id="uml-class">
-    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1133" dy="698" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-
-        <!-- Animal类 -->
-        <mxCell id="animal" value="Animal" vertex="1" parent="1"
-          style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;">
-          <mxGeometry x="120" y="120" width="160" height="140" as="geometry"/>
+        <mxCell id="animal" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Animal" vertex="1">
+          <mxGeometry height="140" width="160" x="120" y="120" as="geometry" />
         </mxCell>
-
-        <mxCell id="animal-attrs" value="- name: String&#xa;- age: int&#xa;- isAlive: boolean" vertex="1" parent="animal"
-          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;">
-          <mxGeometry y="26" width="160" height="54" as="geometry"/>
+        <mxCell id="animal-attrs" parent="animal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- name: String&#xa;- age: int&#xa;- isAlive: boolean" vertex="1">
+          <mxGeometry height="54" width="160" y="26" as="geometry" />
         </mxCell>
-
-        <mxCell id="animal-divider" value="" vertex="1" parent="animal"
-          style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;">
-          <mxGeometry y="80" width="160" height="8" as="geometry"/>
+        <mxCell id="animal-divider" parent="animal" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="160" y="80" as="geometry" />
         </mxCell>
-
-        <mxCell id="animal-methods" value="+ eat(): void&#xa;+ sleep(): void&#xa;+ makeSound(): void" vertex="1" parent="animal"
-          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;">
-          <mxGeometry y="88" width="160" height="52" as="geometry"/>
+        <mxCell id="animal-methods" parent="animal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ eat(): void&#xa;+ sleep(): void&#xa;+ makeSound(): void" vertex="1">
+          <mxGeometry height="52" width="160" y="88" as="geometry" />
         </mxCell>
-
-        <!-- Dog类 -->
-        <mxCell id="dog" value="Dog" vertex="1" parent="1"
-          style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;">
-          <mxGeometry x="120" y="360" width="160" height="120" as="geometry"/>
+        <mxCell id="dog" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Dog" vertex="1">
+          <mxGeometry height="130" width="170" x="120" y="360" as="geometry" />
         </mxCell>
-
-        <mxCell id="dog-attrs" value="- breed: String&#xa;- isTrained: boolean" vertex="1" parent="dog"
-          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;">
-          <mxGeometry y="26" width="160" height="40" as="geometry"/>
+        <mxCell id="dog-attrs" parent="dog" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- breed: String&#xa;- isTrained: boolean" vertex="1">
+          <mxGeometry height="40" width="170" y="26" as="geometry" />
         </mxCell>
-
-        <mxCell id="dog-divider" value="" vertex="1" parent="dog"
-          style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;">
-          <mxGeometry y="66" width="160" height="8" as="geometry"/>
+        <mxCell id="dog-divider" parent="dog" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="170" y="66" as="geometry" />
         </mxCell>
-
-        <mxCell id="dog-methods" value="+ bark(): void&#xa;+ fetch(): void&#xa;+ makeSound(): void" vertex="1" parent="dog"
-          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;">
-          <mxGeometry y="74" width="160" height="46" as="geometry"/>
+        <mxCell id="dog-methods" parent="dog" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ bark(): void&#xa;+ fetch(): void&#xa;+ makeSound(): void" vertex="1">
+          <mxGeometry height="56" width="170" y="74" as="geometry" />
         </mxCell>
-
-        <!-- Cat类 -->
-        <mxCell id="cat" value="Cat" vertex="1" parent="1"
-          style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;">
-          <mxGeometry x="360" y="360" width="160" height="120" as="geometry"/>
+        <mxCell id="cat" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Cat" vertex="1">
+          <mxGeometry height="140" width="170" x="360" y="360" as="geometry" />
         </mxCell>
-
-        <mxCell id="cat-attrs" value="- color: String&#xa;- livesRemaining: int" vertex="1" parent="cat"
-          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;">
-          <mxGeometry y="26" width="160" height="40" as="geometry"/>
+        <mxCell id="cat-attrs" parent="cat" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- color: String&#xa;- livesRemaining: int" vertex="1">
+          <mxGeometry height="40" width="170" y="26" as="geometry" />
         </mxCell>
-
-        <mxCell id="cat-divider" value="" vertex="1" parent="cat"
-          style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;">
-          <mxGeometry y="66" width="160" height="8" as="geometry"/>
+        <mxCell id="cat-divider" parent="cat" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="170" y="66" as="geometry" />
         </mxCell>
-
-        <mxCell id="cat-methods" value="+ meow(): void&#xa;+ scratch(): void&#xa;+ makeSound(): void" vertex="1" parent="cat"
-          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;">
-          <mxGeometry y="74" width="160" height="46" as="geometry"/>
+        <mxCell id="cat-methods" parent="cat" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ meow(): void&#xa;+ scratch(): void&#xa;+ makeSound(): void" vertex="1">
+          <mxGeometry height="66" width="170" y="74" as="geometry" />
         </mxCell>
-
-        <!-- PetOwner类 -->
-        <mxCell id="owner" value="PetOwner" vertex="1" parent="1"
-          style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;">
-          <mxGeometry x="600" y="120" width="160" height="140" as="geometry"/>
+        <mxCell id="owner" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="PetOwner" vertex="1">
+          <mxGeometry height="170" width="170" x="600" y="120" as="geometry" />
         </mxCell>
-
-        <mxCell id="owner-attrs" value="- name: String&#xa;- address: String&#xa;- pets: List&amp;lt;Animal&amp;gt;" vertex="1" parent="owner"
-          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;">
-          <mxGeometry y="26" width="160" height="54" as="geometry"/>
+        <mxCell id="owner-attrs" parent="owner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- name: String&#xa;- address: String&#xa;- pets: List&amp;lt;Animal&amp;gt;" vertex="1">
+          <mxGeometry height="54" width="170" y="26" as="geometry" />
         </mxCell>
-
-        <mxCell id="owner-divider" value="" vertex="1" parent="owner"
-          style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;">
-          <mxGeometry y="80" width="160" height="8" as="geometry"/>
+        <mxCell id="owner-divider" parent="owner" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="170" y="80" as="geometry" />
         </mxCell>
-
-        <mxCell id="owner-methods" value="+ adoptPet(pet: Animal): void&#xa;+ feedPets(): void&#xa;+ getPets(): List&amp;lt;Animal&amp;gt;" vertex="1" parent="owner"
-          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;">
-          <mxGeometry y="88" width="160" height="52" as="geometry"/>
+        <mxCell id="owner-methods" parent="owner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ adoptPet(pet: Animal): void&#xa;+ feedPets(): void&#xa;+ getPets(): List&amp;lt;Animal&amp;gt;" vertex="1">
+          <mxGeometry height="82" width="170" y="88" as="geometry" />
         </mxCell>
-
-        <!-- 继承关系：Dog -> Animal -->
-        <mxCell id="inherit1" edge="1" parent="1" source="dog" target="animal"
-          style="endArrow=block;endFill=0;endSize=16;html=1;strokeColor=#666666;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="inherit1" edge="1" parent="1" source="dog" style="endArrow=block;endFill=0;endSize=16;html=1;strokeColor=#666666;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="animal">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <!-- 继承关系：Cat -> Animal -->
-        <mxCell id="inherit2" edge="1" parent="1" source="cat" target="animal"
-          style="endArrow=block;endFill=0;endSize=16;html=1;strokeColor=#666666;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+        <mxCell id="inherit2" edge="1" parent="1" source="cat" style="endArrow=block;endFill=0;endSize=16;html=1;strokeColor=#666666;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="animal">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="440" y="300"/>
-              <mxPoint x="200" y="300"/>
+              <mxPoint x="440" y="300" />
+              <mxPoint x="200" y="300" />
             </Array>
           </mxGeometry>
         </mxCell>
-
-        <!-- 关联关系：PetOwner -> Animal -->
-        <mxCell id="assoc1" value="owns" edge="1" parent="1" source="owner" target="animal"
-          style="endArrow=open;endFill=0;endSize=12;html=1;strokeColor=#666666;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="assoc1" edge="1" parent="1" source="owner" style="endArrow=open;endFill=0;endSize=12;html=1;strokeColor=#666666;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="animal" value="owns">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <!-- 多重性标签 -->
-        <mxCell id="mult1" value="1" vertex="1" parent="assoc1"
-          style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;">
-          <mxGeometry x="-0.8" y="-15" relative="1" as="geometry">
-            <mxPoint as="offset"/>
+        <mxCell id="mult1" parent="assoc1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" y="-15" as="geometry">
+            <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-
-        <mxCell id="mult2" value="0..*" vertex="1" parent="assoc1"
-          style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;">
-          <mxGeometry x="0.8" y="-15" relative="1" as="geometry">
-            <mxPoint as="offset"/>
+        <mxCell id="mult2" parent="assoc1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8" y="-15" as="geometry">
+            <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
       </root>

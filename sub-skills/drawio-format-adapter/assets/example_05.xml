@@ -1,234 +1,138 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="2024-01-15T10:30:00.000Z" version="21.0.0">
+<mxfile host="Electron">
   <diagram name="网络拓扑图" id="network-topology">
-    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="1133" dy="698" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-
-        <!-- 互联网 -->
-        <mxCell id="internet" value="Internet" vertex="1" parent="1"
-          style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;">
-          <mxGeometry x="520" y="60" width="130" height="80" as="geometry"/>
+        <mxCell id="internet" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;" value="Internet" vertex="1">
+          <mxGeometry height="80" width="130" x="520" y="60" as="geometry" />
         </mxCell>
-
-        <!-- 防火墙 -->
-        <mxCell id="firewall" value="Firewall" vertex="1" parent="1"
-          style="shape=mxgraph.cisco.security.firewall;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalLabelPosition=bottom;verticalAlign=top;">
-          <mxGeometry x="545" y="180" width="80" height="90" as="geometry"/>
+        <mxCell id="firewall" parent="1" style="shape=mxgraph.cisco.security.firewall;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalLabelPosition=bottom;verticalAlign=top;" value="Firewall" vertex="1">
+          <mxGeometry height="90" width="80" x="545" y="180" as="geometry" />
         </mxCell>
-
-        <!-- DMZ区域 -->
-        <mxCell id="dmz" value="DMZ区域" vertex="1" parent="1"
-          style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;startSize=25;fontStyle=1;align=center;verticalAlign=top;">
-          <mxGeometry x="240" y="300" width="300" height="180" as="geometry"/>
+        <mxCell id="dmz" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;startSize=25;fontStyle=1;align=center;verticalAlign=top;" value="DMZ区域" vertex="1">
+          <mxGeometry height="180" width="300" x="170" y="300" as="geometry" />
         </mxCell>
-
-        <!-- Web服务器 -->
-        <mxCell id="web-server" value="Web Server&#xa;(Nginx)" vertex="1" parent="dmz"
-          style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;">
-          <mxGeometry x="40" y="50" width="70" height="90" as="geometry"/>
+        <mxCell id="web-server" parent="dmz" style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;" value="Web Server&#xa;(Nginx)" vertex="1">
+          <mxGeometry height="90" width="70" x="40" y="50" as="geometry" />
         </mxCell>
-
-        <!-- DNS服务器 -->
-        <mxCell id="dns-server" value="DNS Server" vertex="1" parent="dmz"
-          style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;">
-          <mxGeometry x="190" y="50" width="70" height="90" as="geometry"/>
+        <mxCell id="dns-server" parent="dmz" style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;" value="DNS Server" vertex="1">
+          <mxGeometry height="90" width="70" x="190" y="50" as="geometry" />
         </mxCell>
-
-        <!-- 内网区域 -->
-        <mxCell id="lan" value="内网区域 (LAN)" vertex="1" parent="1"
-          style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;startSize=25;fontStyle=1;align=center;verticalAlign=top;">
-          <mxGeometry x="640" y="300" width="500" height="400" as="geometry"/>
+        <mxCell id="lan" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;startSize=25;fontStyle=1;align=center;verticalAlign=top;" value="内网区域 (LAN)" vertex="1">
+          <mxGeometry height="440" width="640" x="490" y="320" as="geometry" />
         </mxCell>
-
-        <!-- 核心交换机 -->
-        <mxCell id="core-switch" value="Core Switch" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.switches.layer_2_switch;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;">
-          <mxGeometry x="215" y="30" width="70" height="50" as="geometry"/>
+        <mxCell id="core-switch" parent="lan" style="shape=mxgraph.cisco.switches.layer_2_switch;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;" value="Core Switch" vertex="1">
+          <mxGeometry height="50" width="70" x="215" y="30" as="geometry" />
         </mxCell>
-
-        <!-- 接入交换机1 -->
-        <mxCell id="access-switch1" value="Access Switch 1" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.switches.layer_2_switch;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;">
-          <mxGeometry x="50" y="140" width="70" height="50" as="geometry"/>
+        <mxCell id="access-switch1" parent="lan" style="shape=mxgraph.cisco.switches.layer_2_switch;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;" value="Access Switch 1" vertex="1">
+          <mxGeometry height="50" width="70" x="50" y="140" as="geometry" />
         </mxCell>
-
-        <!-- 接入交换机2 -->
-        <mxCell id="access-switch2" value="Access Switch 2" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.switches.layer_2_switch;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;">
-          <mxGeometry x="215" y="140" width="70" height="50" as="geometry"/>
+        <mxCell id="access-switch2" parent="lan" style="shape=mxgraph.cisco.switches.layer_2_switch;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;" value="Access Switch 2" vertex="1">
+          <mxGeometry height="50" width="70" x="215" y="140" as="geometry" />
         </mxCell>
-
-        <!-- 接入交换机3 -->
-        <mxCell id="access-switch3" value="Access Switch 3" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.switches.layer_2_switch;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;">
-          <mxGeometry x="380" y="140" width="70" height="50" as="geometry"/>
+        <mxCell id="access-switch3" parent="lan" style="shape=mxgraph.cisco.switches.layer_2_switch;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;" value="Access Switch 3" vertex="1">
+          <mxGeometry height="50" width="70" x="380" y="140" as="geometry" />
         </mxCell>
-
-        <!-- 服务器集群 -->
-        <mxCell id="server-group" value="服务器集群" vertex="1" parent="lan"
-          style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=20;fontSize=11;">
-          <mxGeometry x="30" y="240" width="440" height="130" as="geometry"/>
+        <mxCell id="server-group" parent="lan" style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=20;fontSize=11;" value="服务器集群" vertex="1">
+          <mxGeometry height="180" width="580" x="20" y="240" as="geometry" />
         </mxCell>
-
-        <mxCell id="db-server" value="DB Server&#xa;(MySQL)" vertex="1" parent="server-group"
-          style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;">
-          <mxGeometry x="30" y="40" width="50" height="65" as="geometry"/>
+        <mxCell id="db-server" parent="server-group" style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;" value="DB Server&#xa;(MySQL)" vertex="1">
+          <mxGeometry height="65" width="50" x="30" y="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="app-server1" value="App Server 1" vertex="1" parent="server-group"
-          style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;">
-          <mxGeometry x="120" y="40" width="50" height="65" as="geometry"/>
+        <mxCell id="app-server1" parent="server-group" style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;" value="App Server 1" vertex="1">
+          <mxGeometry height="65" width="50" x="120" y="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="app-server2" value="App Server 2" vertex="1" parent="server-group"
-          style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;">
-          <mxGeometry x="200" y="40" width="50" height="65" as="geometry"/>
+        <mxCell id="app-server2" parent="server-group" style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;" value="App Server 2" vertex="1">
+          <mxGeometry height="65" width="50" x="200" y="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="storage" value="Storage&#xa;(NAS)" vertex="1" parent="server-group"
-          style="shape=mxgraph.cisco.storage.cloud_storage;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;">
-          <mxGeometry x="280" y="40" width="50" height="65" as="geometry"/>
+        <mxCell id="storage" parent="server-group" style="shape=mxgraph.cisco.storage.cloud_storage;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;" value="Storage&#xa;(NAS)" vertex="1">
+          <mxGeometry height="65" width="50" x="280" y="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="backup" value="Backup&#xa;Server" vertex="1" parent="server-group"
-          style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;">
-          <mxGeometry x="360" y="40" width="50" height="65" as="geometry"/>
+        <mxCell id="backup" parent="server-group" style="shape=mxgraph.cisco.servers.standard_host;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;" value="Backup&#xa;Server" vertex="1">
+          <mxGeometry height="65" width="50" x="360" y="40" as="geometry" />
         </mxCell>
-
-        <!-- 办公区域 -->
-        <mxCell id="office-group" value="办公区域" vertex="1" parent="lan"
-          style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;startSize=20;fontSize=11;">
-          <mxGeometry x="30" y="240" width="0" height="0" as="geometry" visible="0"/>
+        <mxCell id="wifi-ap" parent="server-group" style="shape=mxgraph.cisco.wireless.wireless_access_point;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;" value="WiFi AP" vertex="1">
+          <mxGeometry height="50" width="50" x="450" y="47.5" as="geometry" />
         </mxCell>
-
-        <!-- 办公PC -->
-        <mxCell id="pc1" value="PC-001" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.computers_and_peripherals.pc;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;">
-          <mxGeometry x="30" y="330" width="40" height="35" as="geometry"/>
+        <mxCell id="printer" parent="server-group" style="shape=mxgraph.cisco.computers_and_peripherals.printer;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;" value="Printer" vertex="1">
+          <mxGeometry height="35" width="45" x="315" y="120" as="geometry" />
         </mxCell>
-
-        <mxCell id="pc2" value="PC-002" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.computers_and_peripherals.pc;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;">
-          <mxGeometry x="90" y="330" width="40" height="35" as="geometry"/>
+        <mxCell id="pc1" parent="server-group" style="shape=mxgraph.cisco.computers_and_peripherals.pc;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;" value="PC-001" vertex="1">
+          <mxGeometry height="35" width="40" x="-10" y="97.5" as="geometry" />
         </mxCell>
-
-        <mxCell id="pc3" value="PC-003" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.computers_and_peripherals.pc;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;">
-          <mxGeometry x="150" y="330" width="40" height="35" as="geometry"/>
+        <mxCell id="pc2" parent="server-group" style="shape=mxgraph.cisco.computers_and_peripherals.pc;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;" value="PC-002" vertex="1">
+          <mxGeometry height="35" width="40" x="80" y="105" as="geometry" />
         </mxCell>
-
-        <mxCell id="laptop1" value="Laptop-001" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.computers_and_peripherals.laptop;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;">
-          <mxGeometry x="220" y="330" width="45" height="30" as="geometry"/>
+        <mxCell id="pc3" parent="server-group" style="shape=mxgraph.cisco.computers_and_peripherals.pc;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;" value="PC-003" vertex="1">
+          <mxGeometry height="35" width="40" x="160" y="105" as="geometry" />
         </mxCell>
-
-        <mxCell id="printer" value="Printer" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.computers_and_peripherals.printer;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;">
-          <mxGeometry x="290" y="330" width="45" height="35" as="geometry"/>
+        <mxCell id="laptop1" parent="server-group" style="shape=mxgraph.cisco.computers_and_peripherals.laptop;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalLabelPosition=bottom;verticalAlign=top;fontSize=9;" value="Laptop-001" vertex="1">
+          <mxGeometry height="30" width="45" x="240" y="120" as="geometry" />
         </mxCell>
-
-        <!-- 无线AP -->
-        <mxCell id="wifi-ap" value="WiFi AP" vertex="1" parent="lan"
-          style="shape=mxgraph.cisco.wireless.wireless_access_point;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalLabelPosition=bottom;verticalAlign=top;">
-          <mxGeometry x="380" y="320" width="50" height="50" as="geometry"/>
+        <mxCell id="office-group" parent="lan" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;startSize=20;fontSize=11;" value="办公区域" vertex="1">
+          <mxGeometry visible="0" x="30" y="240" as="geometry" />
         </mxCell>
-
-        <!-- 连接关系 -->
-        <mxCell id="conn1" edge="1" parent="1" source="internet" target="firewall"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="conn17" edge="1" parent="lan" source="access-switch3" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;" target="wifi-ap">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="conn2" edge="1" parent="1" source="firewall" target="web-server"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;exitX=0.25;exitY=1;entryX=0.5;entryY=0;">
+        <mxCell id="conn16" edge="1" parent="lan" source="access-switch2" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;" target="printer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn12" edge="1" parent="lan" source="access-switch1" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;" target="pc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn13" edge="1" parent="lan" source="access-switch1" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;" target="pc2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn14" edge="1" parent="lan" source="access-switch2" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;" target="pc3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn15" edge="1" parent="lan" source="access-switch2" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;" target="laptop1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn1" edge="1" parent="1" source="internet" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;" target="firewall">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn2" edge="1" parent="1" source="firewall" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" target="web-server">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="565" y="290"/>
-              <mxPoint x="350" y="290"/>
+              <mxPoint x="565" y="290" />
+              <mxPoint x="350" y="290" />
             </Array>
           </mxGeometry>
         </mxCell>
-
-        <mxCell id="conn3" edge="1" parent="1" source="firewall" target="core-switch"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;exitX=0.75;exitY=1;entryX=0.5;entryY=0;">
+        <mxCell id="conn3" edge="1" parent="1" source="firewall" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;exitX=0.75;exitY=1;entryX=0.5;entryY=0;" target="core-switch">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="605" y="290"/>
-              <mxPoint x="925" y="290"/>
+              <mxPoint x="605" y="290" />
+              <mxPoint x="925" y="290" />
             </Array>
           </mxGeometry>
         </mxCell>
-
-        <mxCell id="conn4" edge="1" parent="1" source="core-switch" target="access-switch1"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="conn4" edge="1" parent="1" source="core-switch" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;" target="access-switch1">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="conn5" edge="1" parent="1" source="core-switch" target="access-switch2"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="conn5" edge="1" parent="1" source="core-switch" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;" target="access-switch2">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="conn6" edge="1" parent="1" source="core-switch" target="access-switch3"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="conn6" edge="1" parent="1" source="core-switch" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;" target="access-switch3">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="conn7" edge="1" parent="1" source="access-switch1" target="db-server"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="conn7" edge="1" parent="1" source="access-switch1" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;" target="db-server">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="conn8" edge="1" parent="1" source="access-switch2" target="app-server1"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="conn8" edge="1" parent="1" source="access-switch2" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;" target="app-server1">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="conn9" edge="1" parent="1" source="access-switch2" target="app-server2"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="conn9" edge="1" parent="1" source="access-switch2" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;" target="app-server2">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="conn10" edge="1" parent="1" source="access-switch3" target="storage"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="conn10" edge="1" parent="1" source="access-switch3" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;" target="storage">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="conn11" edge="1" parent="1" source="access-switch3" target="backup"
-          style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="conn12" edge="1" parent="1" source="access-switch1" target="pc1"
-          style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="conn13" edge="1" parent="1" source="access-switch1" target="pc2"
-          style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="conn14" edge="1" parent="1" source="access-switch2" target="pc3"
-          style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="conn15" edge="1" parent="1" source="access-switch2" target="laptop1"
-          style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="conn16" edge="1" parent="1" source="access-switch2" target="printer"
-          style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="conn17" edge="1" parent="1" source="access-switch3" target="wifi-ap"
-          style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1;">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="conn11" edge="1" parent="1" source="access-switch3" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;" target="backup">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
