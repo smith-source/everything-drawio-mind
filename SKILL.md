@@ -1,8 +1,7 @@
 ---
 name: drawio-graph-pipeline
-description:
-  Drawio format, visualized XML file generation. Main controller for Drawio graph processing pipeline. Coordinates four sub-skills: logic organization, format conversion, element position adjustment and beautification. Converts original Agent output into structured, properly formatted, and visually appealing XML documents that can be directly opened and previewed in drawio. Suitable for report generation, document organization, content publishing, and other scenarios.
-keywords: drawio, graph, drawio-graph, visualization
+description:Use when the user wants use drawio to create any technical diagram - architecture, data flow, flowchart, sequence, agent/memory, or concept map .Trigger on: "画图" "帮我画" "生成图" "做个图" "架构图" "流程图" "可视化一下" "出图" "generate diagram" "draw diagram" "visualize" or any system/flow description the user wants illustrated.
+keywords: drawio, graph, drawio-graph, mind-graph, visualization
 ---
 
 # Drawio Graph Pipeline - Graph Processing Pipeline
