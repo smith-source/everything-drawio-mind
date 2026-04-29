@@ -8,6 +8,8 @@ description: draw.io XML 格式适配器。将逻辑整理后的内容转换为�
 
 本文档详细说明 draw.io XML 文件的结构、语法规则及使用方法，便于开发人员理解和使用 draw.io 的 XML 格式进行图形的程序化生成与修改。
 
+> **重要提示**：本文档重点说明XML文件结构和核心元素属性。详细的样式属性、HTML标签使用、边连接方式、容器分组、图层管理等内容请参考 [reference/xml-reference.md](../../reference/xml-reference.md)。
+
 ---
 
 # 一、XML文件结构定义
@@ -156,7 +158,7 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 | 属性名 | 数据类型 | 是否必需 | 取值范围 | 默认值 | 说明 |
 |--------|----------|----------|----------|--------|------|
 | id | string | 是 | 唯一字符串 | 无 | 元素唯一标识符，在整个文档中必须唯一 |
-| value | string | 否 | 任意文本 | "" | 显示文本内容，支持 HTML 实体编码 |
+| value | string | 否 | 任意文本 | "" | 显示文本内容，支持 HTML 实体编码和HTML标签 |
 | style | string | 否 | 样式字符串 | "" | 样式定义，多个键值对用分号分隔 |
 | parent | string | 是 | 父元素ID | 无 | 父元素ID，决定元素层级关系 |
 | visible | boolean | 否 | 0, 1 | 1 | 是否可见 |
@@ -257,6 +259,10 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 
 ## 3.1 基本形状
 
+> 详见：[reference/xml-reference.md 中的常用样式](../../reference/xml-reference.md#常用样式)
+
+常用的基本形状包括矩形、椭圆、圆形、菱形、圆柱体等。标准示例请参考 xml-reference.md 文件。
+
 ### 3.1.1 矩形（Rectangle）
 
 ```xml
@@ -265,35 +271,7 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 </mxCell>
 ```
 
-**样式增强**：
-```xml
-<mxCell id="rect1" value="圆角矩形" vertex="1" parent="1" 
-  style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;">
-  <mxGeometry x="100" y="100" width="120" height="60" as="geometry"/>
-</mxCell>
-```
-
-### 3.1.2 椭圆（Ellipse）
-
-```xml
-<mxCell id="ellipse1" value="椭圆" vertex="1" parent="1"
-  style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;">
-  <mxGeometry x="300" y="100" width="120" height="80" as="geometry"/>
-</mxCell>
-```
-
-### 3.1.3 圆形（Circle）
-
-```xml
-<mxCell id="circle1" value="圆形" vertex="1" parent="1"
-  style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;">
-  <mxGeometry x="500" y="100" width="80" height="80" as="geometry"/>
-</mxCell>
-```
-
-**关键样式**：`aspect=fixed` 保持宽高比为1:1
-
-### 3.1.4 菱形（Diamond/Rhombus）
+### 3.1.2 圆形/椭圆（Ellipse/Circle）
 
 ```xml
 <mxCell id="diamond1" value="菱形" vertex="1" parent="1"
@@ -340,7 +318,11 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 
 ## 3.2 连接线（边）
 
-### 3.2.1 直线连接
+> 详见：[xml-reference.md 中的边连接说明](../../reference/xml-reference.md#edges)
+
+连接线（边）用于连接各个节点。常用样式包括直线、带箭头的连接、虚线、折线等。详细示例和自动路由说明请参考 xml-reference.md。
+
+### 基本边结构
 
 ```xml
 <mxCell id="edge1" edge="1" parent="1" source="rect1" target="ellipse1">
@@ -348,142 +330,33 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 </mxCell>
 ```
 
-### 3.2.2 带箭头的连接
-
-```xml
-<mxCell id="edge2" value="标签" edge="1" parent="1" source="rect1" target="ellipse1"
-  style="endArrow=classic;html=1;strokeColor=#666666;fontColor=#666666;">
-  <mxGeometry relative="1" as="geometry"/>
-</mxCell>
-```
-
-### 3.2.3 虚线连接
-
-```xml
-<mxCell id="edge3" edge="1" parent="1" source="rect1" target="circle1"
-  style="dashed=1;endArrow=none;html=1;strokeColor=#999999;">
-  <mxGeometry relative="1" as="geometry"/>
-</mxCell>
-```
-
-### 3.2.4 折线连接（带路径点）
-
-```xml
-<mxCell id="edge4" edge="1" parent="1" source="rect1" target="diamond1"
-  style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;">
-  <mxGeometry relative="1" as="geometry">
-    <Array as="points">
-      <mxPoint x="200" y="300"/>
-      <mxPoint x="250" y="300"/>
-    </Array>
-  </mxGeometry>
-</mxCell>
-```
-
-### 3.2.5 双向箭头
-
-```xml
-<mxCell id="edge5" edge="1" parent="1" source="node1" target="node2"
-  style="startArrow=classic;startFill=1;endArrow=classic;endFill=1;html=1;strokeColor=#666666;">
-  <mxGeometry relative="1" as="geometry"/>
-</mxCell>
-```
-
-### 3.2.6 带标签的边（标签位置调整）
-
-```xml
-<mxCell id="edge6" value="关系说明" edge="1" parent="1" source="node1" target="node2"
-  style="endArrow=classic;html=1;strokeColor=#666666;fontColor=#333333;">
-  <mxGeometry relative="1" as="geometry">
-    <mxPoint as="offset" x="0" y="-20"/>
-  </mxGeometry>
-</mxCell>
-```
+**注意**：每个边的 `mxCell` 必须包含 `<mxGeometry relative="1" as="geometry" />` 子元素。
 
 ## 3.3 泳道图元素
 
-### 3.3.1 泳道容器
+> 详见：[xml-reference.md 中的容器和分组](../../reference/xml-reference.md#containers-and-groups)
 
-```xml
-<mxCell id="swimlane1" value="泳道标题" vertex="1" parent="1"
-  style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=30;">
-  <mxGeometry x="100" y="100" width="600" height="200" as="geometry"/>
-</mxCell>
-```
-
-### 3.3.2 垂直泳道
-
-```xml
-<mxCell id="swimlane2" value="垂直泳道" vertex="1" parent="1"
-  style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;horizontal=0;startSize=30;">
-  <mxGeometry x="100" y="350" width="200" height="300" as="geometry"/>
-</mxCell>
-```
-
-**关键样式**：`horizontal=0` 表示垂直方向
+泳道图用于跨职能流程图。包括基本泳道、垂直泳道、BPMN风格泳道等。详细用法请参考 xml-reference.md。
 
 ## 3.4 UML 元素
 
-### 3.4.1 UML 类图
+UML 类图、接口、关系（继承、实现、关联、组合等）可以使用专门的样式实现。示例请参考 xml-reference.md 中的样式说明。
+
+### 基本UML类结构
 
 ```xml
-<!-- 类节点 -->
-<mxCell id="class1" value="&lt;b&gt;ClassName&lt;/b&gt;&#xa;- attribute: Type&#xa;+ method(): ReturnType" 
+<mxCell id="class1" value="&lt;b&gt;ClassName&lt;/b&gt;&#xa;- attribute: Type&#xa;+ method(): ReturnType"
   vertex="1" parent="1"
   style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;">
   <mxGeometry x="100" y="100" width="160" height="100" as="geometry"/>
 </mxCell>
 ```
 
-### 3.4.2 UML 接口
-
-```xml
-<mxCell id="interface1" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/b&gt;&#xa;&lt;b&gt;InterfaceName&lt;/b&gt;&#xa;+ method(): void" 
-  vertex="1" parent="1"
-  style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;">
-  <mxGeometry x="350" y="100" width="160" height="100" as="geometry"/>
-</mxCell>
-```
-
-### 3.4.3 UML 继承关系（空心三角箭头）
-
-```xml
-<mxCell id="inheritance1" edge="1" parent="1" source="class1" target="class2"
-  style="endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#666666;">
-  <mxGeometry relative="1" as="geometry"/>
-</mxCell>
-```
-
-### 3.4.4 UML 实现关系（虚线空心三角）
-
-```xml
-<mxCell id="realization1" edge="1" parent="1" source="class1" target="interface1"
-  style="dashed=1;endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#666666;">
-  <mxGeometry relative="1" as="geometry"/>
-</mxCell>
-```
-
-### 3.4.5 UML 关联关系
-
-```xml
-<mxCell id="association1" edge="1" parent="1" source="class1" target="class2"
-  style="endArrow=none;startArrow=diamond;startFill=0;endFill=0;strokeColor=#666666;html=1;">
-  <mxGeometry relative="1" as="geometry"/>
-</mxCell>
-```
-
-### 3.4.6 UML 组合关系（实心菱形）
-
-```xml
-<mxCell id="composition1" edge="1" parent="1" source="class1" target="class2"
-  style="endArrow=none;startArrow=diamond;startFill=1;endFill=0;strokeColor=#666666;html=1;">
-  <mxGeometry relative="1" as="geometry"/>
-</mxCell>
-```
-
 ## 3.5 流程图元素
 
-### 3.5.1 开始/结束节点（圆角矩形）
+标准流程图元素包括：开始/结束（圆角矩形）、处理（矩形）、判断（菱形）、输入/输出（平行四边形）等。这些都可以通过不同的形状样式实现。
+
+### 开始节点
 
 ```xml
 <mxCell id="start1" value="开始" vertex="1" parent="1"
@@ -492,18 +365,7 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 </mxCell>
 ```
 
-**关键样式**：`arcSize=50` 创建椭圆形状
-
-### 3.5.2 处理节点（矩形）
-
-```xml
-<mxCell id="process1" value="处理步骤" vertex="1" parent="1"
-  style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;">
-  <mxGeometry x="250" y="100" width="120" height="60" as="geometry"/>
-</mxCell>
-```
-
-### 3.5.3 判断节点（菱形）
+### 判断节点
 
 ```xml
 <mxCell id="decision1" value="判断?" vertex="1" parent="1"
@@ -512,18 +374,13 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 </mxCell>
 ```
 
-### 3.5.4 输入/输出节点（平行四边形）
-
-```xml
-<mxCell id="io1" value="输入/输出" vertex="1" parent="1"
-  style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#e1d5e7;strokeColor=#9673a6;">
-  <mxGeometry x="250" y="220" width="120" height="60" as="geometry"/>
-</mxCell>
-```
-
 ---
 
 # 四、样式定义（style属性）详解
+
+> 详见：[xml-reference.md 中的HTML标签使用说明](../../reference/xml-reference.md#html-labels)
+
+**重要提示**：当使用HTML标签（如 `<b>`, `<br>`, `<i>`, `<u>` 等）时，必须在style中包含 `html=1`。
 
 ## 4.1 样式语法规则
 
@@ -550,130 +407,17 @@ key1=value1;key2=value2;key3=value3;
 
 ## 4.2 常用样式键值对
 
-### 4.2.1 形状样式（Shape Styles）
+> 详见：[xml-reference.md 中的样式属性说明](../../reference/xml-reference.md#style-properties)
 
-| 样式键 | 取值 | 说明 | 示例 |
-|--------|------|------|------|
-| shape | rectangle, ellipse, rhombus, cloud, cylinder3, note, parallelogram, etc. | 基本形状 | `shape=ellipse` |
-| rounded | 0, 1 | 是否圆角 | `rounded=1` |
-| arcSize | 0-100 | 圆角弧度百分比 | `arcSize=20` |
-| aspect | fixed, variable | 固定或可变宽高比 | `aspect=fixed` |
-| direction | north, south, east, west | 方向（用于箭头形状） | `direction=north` |
+样式属性包括形状、填充、边框、文本、边/箭头、连接点、容器/分组、图片等类型。完整表格请参考 xml-reference.md。
 
-### 4.2.2 填充样式（Fill Styles）
-
-| 样式键 | 取值 | 说明 | 示例 |
-|--------|------|------|------|
-| fillColor | #RRGGBB, none | 填充颜色 | `fillColor=#dae8fc` |
-| fillOpacity | 0-100 | 填充不透明度 | `fillOpacity=50` |
-| gradientColor | #RRGGBB | 渐变结束颜色 | `gradientColor=#ffffff` |
-| gradientDirection | north, south, east, west | 渐变方向 | `gradientDirection=south` |
-| glass | 0, 1 | 玻璃效果 | `glass=1` |
-| shadow | 0, 1 | 阴影效果 | `shadow=1` |
-
-### 4.2.3 边框样式（Stroke Styles）
-
-| 样式键 | 取值 | 说明 | 示例 |
-|--------|------|------|------|
-| strokeColor | #RRGGBB, none | 边框颜色 | `strokeColor=#6c8ebf` |
-| strokeWidth | number | 边框宽度（像素） | `strokeWidth=2` |
-| dashed | 0, 1 | 是否虚线 | `dashed=1` |
-| dashPattern | pattern | 虚线模式 | `dashPattern=1 1` |
-| rounded | 0, 1 | 圆角连接 | `rounded=1` |
-| linecap | flat, square, round | 线端样式 | `linecap=round` |
-| linejoin | miter, round, bevel | 连接样式 | `linejoin=round` |
-
-### 4.2.4 文本样式（Text Styles）
-
-| 样式键 | 取值 | 说明 | 示例 |
-|--------|------|------|------|
-| fontColor | #RRGGBB | 字体颜色 | `fontColor=#333333` |
-| fontSize | number | 字体大小（像素） | `fontSize=14` |
-| fontFamily | font name | 字体族 | `fontFamily=Arial` |
-| fontStyle | 0-7 | 字体样式（1=粗体,2=斜体,4=下划线） | `fontStyle=1` |
-| align | left, center, right | 水平对齐 | `align=center` |
-| verticalAlign | top, middle, bottom | 垂直对齐 | `verticalAlign=middle` |
-| whiteSpace | wrap, nowrap | 文本换行 | `whiteSpace=wrap` |
-| html | 0, 1 | 支持HTML标签 | `html=1` |
-| labelBackgroundColor | #RRGGBB | 标签背景色 | `labelBackgroundColor=#ffffff` |
-| labelBorderColor | #RRGGBB | 标签边框色 | `labelBorderColor=#cccccc` |
-
-### 4.2.5 边/箭头样式（Edge Styles）
-
-| 样式键 | 取值 | 说明 | 示例 |
-|--------|------|------|------|
-| endArrow | none, classic, block, open, oval, diamond | 终点箭头样式 | `endArrow=classic` |
-| endFill | 0, 1 | 终点箭头是否填充 | `endFill=1` |
-| endSize | number | 终点箭头大小 | `endSize=12` |
-| startArrow | none, classic, block, open, oval, diamond | 起点箭头样式 | `startArrow=classic` |
-| startFill | 0, 1 | 起点箭头是否填充 | `startFill=0` |
-| startSize | number | 起点箭头大小 | `startSize=12` |
-| edgeStyle | orthogonalEdgeStyle, entityRelationEdgeStyle, elbowEdgeStyle, etc. | 边路由样式 | `edgeStyle=orthogonalEdgeStyle` |
-| curved | 0, 1 | 是否曲线 | `curved=1` |
-| jumpStyle | none, arc, gap, sharp | 交叉跳跃样式 | `jumpStyle=arc` |
-| jumpSize | number | 交叉跳跃大小 | `jumpSize=8` |
-
-### 4.2.6 连接点样式（Connection Styles）
-
-| 样式键 | 取值 | 说明 | 示例 |
-|--------|------|------|------|
-| sourcePerimeterSpacing | number | 源点周长间距 | `sourcePerimeterSpacing=5` |
-| targetPerimeterSpacing | number | 目标点周长间距 | `targetPerimeterSpacing=5` |
-| entryX | 0-1 | 入口X位置（相对） | `entryX=0.5` |
-| entryY | 0-1 | 入口Y位置（相对） | `entryY=0` |
-| exitX | 0-1 | 出口X位置（相对） | `exitX=1` |
-| exitY | 0-1 | 出口Y位置（相对） | `exitY=0.5` |
-| entryDx | number | 入口X偏移 | `entryDx=0` |
-| entryDy | number | 入口Y偏移 | `entryDy=0` |
-| exitDx | number | 出口X偏移 | `exitDx=0` |
-| exitDy | number | 出口Y偏移 | `exitDy=0` |
-
-### 4.2.7 容器/分组样式（Container Styles）
-
-| 样式键 | 取值 | 说明 | 示例 |
-|--------|------|------|------|
-| container | 0, 1 | 是否为容器 | `container=1` |
-| collapsible | 0, 1 | 是否可折叠 | `collapsible=1` |
-| foldable | 0, 1 | 是否可折叠 | `foldable=1` |
-| startSize | number | 标题栏大小 | `startSize=30` |
-| horizontal | 0, 1 | 水平/垂直布局 | `horizontal=1` |
-| swimlaneFillColor | #RRGGBB | 泳道填充色 | `swimlaneFillColor=#f5f5f5` |
-
-### 4.2.8 图片样式（Image Styles）
-
-| 样式键 | 取值 | 说明 | 示例 |
-|--------|------|------|------|
-| shape | image | 图片形状 | `shape=image` |
-| image | URL | 图片地址 | `image=https://example.com/icon.png` |
-| imageAspect | 0, 1 | 保持图片比例 | `imageAspect=1` |
-| imageBackground | #RRGGBB | 图片背景色 | `imageBackground=#ffffff` |
-| imageBorder | #RRGGBB | 图片边框色 | `imageBorder=#cccccc` |
-
-## 4.3 样式组合示例
-
-### 4.3.1 标准按钮样式
-
-```
-rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=14;fontStyle=1;shadow=1;
-```
-
-### 4.3.2 警告标签样式
-
-```
-rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#b85450;fontStyle=1;
-```
-
-### 4.3.3 虚线反馈连接
-
-```
-dashed=1;dashPattern=1 1;endArrow=classic;endFill=1;strokeColor=#999999;strokeWidth=1;
-```
-
-### 4.3.4 泳道标题样式
-
-```
-swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=30;fontStyle=1;
-```
+**常用样式键值对速览**：
+- 形状样式：`shape`, `rounded`, `aspect`
+- 填充样式：`fillColor`, `gradientColor`, `shadow`
+- 边框样式：`strokeColor`, `strokeWidth`, `dashed`
+- 文本样式：`fontColor`, `fontSize`, `fontStyle`, `align`, `html`
+- 边样式：`endArrow`, `edgeStyle`, `curved`
+- 容器样式：`container`, `collapsible`, `startSize`
 
 ---
 
@@ -681,11 +425,11 @@ swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=
 
 ## 5.1 分组（Grouping）
 
-### 5.1.1 基本概念
+> 详见：[xml-reference.md 中的容器和分组](../../reference/xml-reference.md#containers-and-groups)
 
 分组是将多个元素组织在一起，可以统一移动、缩放和折叠。
 
-### 5.1.2 分组结构
+### 基本分组结构
 
 ```xml
 <!-- 分组容器 -->
@@ -700,11 +444,6 @@ swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=
   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;">
   <mxGeometry x="20" y="40" width="100" height="60" as="geometry"/>
 </mxCell>
-
-<mxCell id="child2" value="子元素2" vertex="1" parent="group1"
-  style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;">
-  <mxGeometry x="160" y="40" width="100" height="60" as="geometry"/>
-</mxCell>
 ```
 
 **关键点**：
@@ -712,25 +451,9 @@ swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=
 - 子元素的 `parent` 属性指向分组容器的 ID
 - 子元素的几何坐标是相对于分组的
 
-### 5.1.3 泳道分组
-
-```xml
-<!-- 泳道容器 -->
-<mxCell id="swimlane1" value="泳道1" vertex="1" parent="1"
-  style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=40;">
-  <mxGeometry x="100" y="100" width="200" height="400" as="geometry"/>
-</mxCell>
-
-<!-- 泳道内的元素 -->
-<mxCell id="node1" value="节点1" vertex="1" parent="swimlane1"
-  style="rounded=1;whiteSpace=wrap;html=1;">
-  <mxGeometry x="50" y="50" width="100" height="60" as="geometry"/>
-</mxCell>
-```
-
 ## 5.2 折叠（Folding）
 
-### 5.2.1 可折叠容器
+可折叠容器使用 `collapsible=1` 和 `collapsed` 属性控制折叠状态。
 
 ```xml
 <mxCell id="foldable1" value="可折叠容器" vertex="1" parent="1"
@@ -745,31 +468,29 @@ swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=
 - `collapsed="0"`：初始展开状态（0=展开，1=折叠）
 - `startSize`：折叠后保留的标题栏大小
 
-### 5.2.2 树形结构折叠
+## 5.3 图层（Layers）
+
+> 详见：[xml-reference.md 中的图层说明](../../reference/xml-reference.md#layers)
+
+图层控制可见性和z-order。每个元素属于一个图层，可以通过切换图层来控制元素的显示。
 
 ```xml
-<!-- 父节点 -->
-<mxCell id="parent1" value="父节点" vertex="1" parent="1"
-  style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;treeFolding=1;treeMoving=1;">
-  <mxGeometry x="300" y="100" width="100" height="60" as="geometry"/>
-</mxCell>
-
-<!-- 子节点 -->
-<mxCell id="child1" value="子节点1" vertex="1" parent="1"
-  style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;">
-  <mxGeometry x="200" y="200" width="80" height="50" as="geometry"/>
-</mxCell>
-
-<!-- 连接边 -->
-<mxCell id="edge1" edge="1" parent="1" source="parent1" target="child1"
-  style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;">
-  <mxGeometry relative="1" as="geometry"/>
-</mxCell>
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="2" value="图层名" parent="0"/>
+    <!-- 图层2中的元素 -->
+    <mxCell id="20" value="节点" style="..." vertex="1" parent="2">
+      <mxGeometry x="100" y="100" width="120" height="60" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
 ```
 
-## 5.3 超链接（Hyperlinks）
+## 5.4 超链接（Hyperlinks）
 
-### 5.3.1 链接到外部URL
+通过 `link` 属性为节点添加超链接。
 
 ```xml
 <mxCell id="link1" value="点击访问" vertex="1" parent="1"
@@ -783,29 +504,9 @@ swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=
 - `link`：目标URL或内部页面引用
 - `fontColor=#0000FF` 和 `underline=1`：视觉提示这是链接
 
-### 5.3.2 链接到页面内元素
+## 5.5 工具提示（Tooltips）
 
-```xml
-<mxCell id="link2" value="跳转到节点" vertex="1" parent="1"
-  style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;"
-  link="data:action/json,{&quot;actions&quot;:[{&quot;open&quot;:{&quot;target&quot;:&quot;targetNode&quot;}}]}">
-  <mxGeometry x="300" y="100" width="120" height="40" as="geometry"/>
-</mxCell>
-```
-
-### 5.3.3 链接到另一页面
-
-```xml
-<mxCell id="pageLink" value="转到页面2" vertex="1" parent="1"
-  style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;"
-  link="data:page/id,page2">
-  <mxGeometry x="500" y="100" width="120" height="40" as="geometry"/>
-</mxCell>
-```
-
-## 5.4 工具提示（Tooltips）
-
-### 5.4.1 简单工具提示
+通过 `tooltip` 属性为节点添加悬停提示。
 
 ```xml
 <mxCell id="tooltip1" value="悬停查看" vertex="1" parent="1"
@@ -815,21 +516,11 @@ swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=
 </mxCell>
 ```
 
-### 5.4.2 HTML工具提示
+## 5.6 占位符（Placeholders）
 
-```xml
-<mxCell id="tooltip2" value="HTML提示" vertex="1" parent="1"
-  style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;"
-  tooltip="&lt;b&gt;标题&lt;/b&gt;&lt;br&gt;详细说明&lt;br&gt;&lt;i&gt;斜体文本&lt;/i&gt;">
-  <mxGeometry x="300" y="200" width="120" height="40" as="geometry"/>
-</mxCell>
-```
-
-## 5.5 占位符（Placeholders）
+> 详见：[xml-reference.md 中的元数据和占位符](../../reference/xml-reference.md#metadata-and-placeholders)
 
 占位符允许在文本中使用 `%propertyName%` 语法引用元素的属性值。
-
-### 5.5.1 启用占位符
 
 ```xml
 <mxCell id="placeholder1" value="名称: %name%" vertex="1" parent="1"
@@ -840,40 +531,11 @@ swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=
 </mxCell>
 ```
 
-**说明**：
-- `placeholders="1"`：启用占位符解析
-- `name="示例名称"`：自定义属性，可在 value 中通过 `%name%` 引用
-- 显示结果：`名称: 示例名称`
+**系统占位符**：`%id%`, `%value%`, `%parent%`, `%source%`, `%target%`, `%width%`, `%height%` 等
 
-### 5.5.2 系统占位符
+## 5.7 连接点控制（Connection Constraints）
 
-| 占位符 | 说明 |
-|--------|------|
-| %id% | 元素ID |
-| %value% | 元素值 |
-| %parent% | 父元素ID |
-| %source% | 源元素ID（仅边） |
-| %target% | 目标元素ID（仅边） |
-
-## 5.6 约束和连接点（Connection Constraints）
-
-### 5.6.1 自定义连接点
-
-```xml
-<mxCell id="node1" value="自定义连接点" vertex="1" parent="1"
-  style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;"
-  connectable="1">
-  <mxGeometry x="100" y="400" width="120" height="80" as="geometry"/>
-  <Array as="points">
-    <Object x="0.5" y="0"/>    <!-- 顶部中点 -->
-    <Object x="1" y="0.5"/>    <!-- 右侧中点 -->
-    <Object x="0.5" y="1"/>    <!-- 底部中点 -->
-    <Object x="0" y="0.5"/>    <!-- 左侧中点 -->
-  </Array>
-</mxCell>
-```
-
-### 5.6.2 边的连接点控制
+通过 `exitX/Y` 和 `entryX/Y` 控制边的连接位置。
 
 ```xml
 <mxCell id="edge1" edge="1" parent="1" source="node1" target="node2"
@@ -881,6 +543,11 @@ swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=
   <mxGeometry relative="1" as="geometry"/>
 </mxCell>
 ```
+
+**说明**：
+- `exitX=1;exitY=0.5`：从源节点右侧中点出发
+- `entryX=0;entryY=0.5`：从目标节点左侧中点进入
+- 值范围为 0-1，表示相对位置
 
 **说明**：
 - `exitX=1;exitY=0.5`：从源节点右侧中点出发
@@ -907,25 +574,6 @@ swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=
   <mxGeometry x="0" y="0" width="827" height="1169" as="geometry"/>
 </mxCell>
 ```
-
----
-
-# 六、完整XML示例
-
-## 示例1：简单流程图
-'assets/example_01.xml'
-
-## 示例2：复杂系统架构图
-'assets/example_02.xml'
-
-## 示例3：组织结构图
-'assets/example_03.xml'
-
-## 示例4：UML类图
-'assets/example_04.xml'
-
-## 示例5：网络拓扑图
-'assets/example_05.xml'
 
 ---
 

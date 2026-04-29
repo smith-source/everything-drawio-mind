@@ -948,12 +948,6 @@ effect-gradient: gradientColor=#ffffff;gradientDirection=south;
 
 ---
 
-# 九、XML示例：完整美化图表
-
-'assets/example_01.xml'
-
----
-
 # 十、总结
 
 本文档提供了 draw.io 外观美化的完整指南，包括：

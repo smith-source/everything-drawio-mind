@@ -473,9 +473,10 @@ For cases where you want a **full** re-layout — moving vertices to canonical p
 
 ## Style reference
 
-Complete style reference (all shape types, style properties, color palettes, HTML labels, and more): https://github.com/jgraph/drawio-mcp/blob/main/shared/style-reference.md
+Complete style reference (all shape types, style properties, color palettes, HTML labels, and more): 
+"reference/style-reference.md"
 
-XML Schema (XSD): https://github.com/jgraph/drawio-mcp/blob/main/shared/mxfile.xsd
+XML Schema (XSD): "reference/mxfile.xsd"
 
 ## CRITICAL: XML well-formedness
 

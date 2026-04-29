@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1777450925928,
+  "projectRoot": "/home/smith/my_projects/Agent/everything-drawio-mind",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "reference": {
+      "path": "reference",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1777450925926,
+      "keyFiles": [
+        "mermaid-reference.md",
+        "mxfile.xsd",
+        "style-reference.md",
+        "xml-reference.md"
+      ]
+    },
+    "shared": {
+      "path": "shared",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1777450925927,
+      "keyFiles": [
+        "mermaid-reference.md",
+        "mxfile.xsd",
+        "style-reference.md",
+        "xml-reference.md"
+      ]
+    },
+    "skill-cli": {
+      "path": "skill-cli",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1777450925928,
+      "keyFiles": [
+        "CLAUDE.md",
+        "README.md"
+      ]
+    },
+    "sub-skills": {
+      "path": "sub-skills",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1777450925928,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "sub-skills/drawio-format-adapter/SKILL.md",
+      "accessCount": 21,
+      "lastAccessed": 1777451585594,
+      "type": "file"
+    },
+    {
+      "path": "reference/xml-reference.md",
+      "accessCount": 2,
+      "lastAccessed": 1777451066331,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

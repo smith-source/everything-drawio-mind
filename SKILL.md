@@ -1,8 +1,7 @@
 ---
 name: drawio-graph-pipeline
 description: 
-  Drawio格式、可视化xml文件生成。Drawio图谱处理流水线主控制器。协调逻辑整理、格式转换、美化三个子skill，将原始Agent输出转换为结构清晰、格式规范、视觉美观的XML文档,可以使用drawio直接打开预览。
-  适用于报告生成、文档整理、内容发布等场景。
+  Drawio格式、可视化xml文件生成。Drawio图谱处理流水线主控制器。协调逻辑整理、格式转换、美化三个子skill，将原始Agent输出转换为结构清晰、格式规范、视觉美观的XML文档,可以使用drawio直接打开预览。适用于报告生成、文档整理、内容发布等场景。
 keywords: drawio, graph, drawio-graph, 可视化
 ---
 
