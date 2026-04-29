@@ -1,132 +1,132 @@
 ---
 name: drawio-position-adjuster
-description: 调整Drawio XML文件中元素的位置，确保布局美观、避免干涉、符合预期。仅修改位置，不改变元素内容。
+description: Adjusts element positions in Drawio XML files to ensure beautiful layout, avoid interference, and meet expectations. Only modifies positions; does not change element content.
 ---
 
-# draw.io 位置调整器
+# draw.io Position Adjuster
 
-本文档说明如何调整 draw.io XML 文件中元素的位置，确保可视化时元素布局合理、避免干涉。
+This document explains how to adjust element positions in draw.io XML files to ensure reasonable element layout during visualization and avoid interference.
 
-> **重要提示**：此技能仅调整元素位置（`mxGeometry`），不修改元素内容、样式或连接关系。
+> **Important Note:** This skill only adjusts element positions (`mxGeometry`); it does not modify element content, styles, or connection relationships.
 
 ---
 
-# 一、布局原则
+# 1. Layout Principles
 
-## 1.1 基本布局规则
+## 1.1 Basic Layout Rules
 
-调整元素位置时，必须遵循以下原则：
+When adjusting element positions, the following principles must be followed:
 
-- **条目与条目之间不能交叉或重叠**
-- **线与线之间尽量减少交叉**
-- **线不能穿过条目**
-- **孤儿条目（无连线）仅作为注释或说明出现**
-- **保持容器的嵌套结构不变**
+- **Items cannot cross or overlap with each other**
+- **Minimize line crossings**
+- **Lines cannot pass through items**
+- **Orphan items (without connections) can only appear as comments or descriptions**
+- **Maintain container nesting structure unchanged**
 
-## 1.2 布局风格
+## 1.2 Layout Styles
 
-根据图表类型选择合适的布局风格：
+Choose appropriate layout style based on chart type:
 
-| 图表类型 | 布局风格 | 推荐方向 |
+| Chart Type | Layout Style | Recommended Direction |
 |---------|---------|----------|
-| 流程图 | 层次布局 | 自上而下 |
-| 组织架构图 | 树形布局 | 自上而下 |
-| 类图 | 网格布局 | 自上而下或从左到右 |
-| 状态图 | 循环布局 | 循环方向 |
-| 时序图 | 水平布局 | 从左到右 |
-| 架构图 | 分层布局 | 自上而下 |
+| Flowchart | Hierarchical Layout | Top-down |
+| Organization Chart | Tree Layout | Top-down |
+| Class Diagram | Grid Layout | Top-down or left-to-right |
+| State Diagram | Circular Layout | Circular direction |
+| Sequence Diagram | Horizontal Layout | Left-to-right |
+| Architecture Diagram | Layered Layout | Top-down |
 
 ---
 
-# 二、位置调整策略
+# 2. Position Adjustment Strategies
 
-## 2.1 网格布局
+## 2.1 Grid Layout
 
-使用标准网格系统进行布局，确保元素间距均匀：
+Use standard grid system for layout to ensure even element spacing:
 
 ```
-水平间距 = 180px
-垂直间距 = 120px
-节点宽度 = 140px（矩形）或 160px（带文本）
-节点高度 = 60px（矩形）或 80px（菱形）
+Horizontal spacing = 180px
+Vertical spacing = 120px
+Node width = 140px (rectangle) or 160px (with text)
+Node height = 60px (rectangle) or 80px (rhombus)
 ```
 
-### 2.1.1 计算公式
+### 2.1.1 Calculation Formula
 
-- **水平位置**：`x = col_index * 180 + margin_left`
-- **垂直位置**：`y = row_index * 120 + margin_top`
+- **Horizontal position:** `x = col_index * 180 + margin_left`
+- **Vertical position:** `y = row_index * 120 + margin_top`
 
-### 2.1.2 示例
+### 2.1.2 Example
 
 ```xml
-<!-- 第1行第1列 -->
+<!-- Row 1, Column 1 -->
 <mxCell id="n1" vertex="1" parent="1">
   <mxGeometry x="40" y="40" width="140" height="60" as="geometry"/>
 </mxCell>
 
-<!-- 第1行第2列 -->
+<!-- Row 1, Column 2 -->
 <mxCell id="n2" vertex="1" parent="1">
   <mxGeometry x="220" y="40" width="140" height="60" as="geometry"/>
 </mxCell>
 
-<!-- 第2行第1列 -->
+<!-- Row 2, Column 1 -->
 <mxCell id="n3" vertex="1" parent="1">
   <mxGeometry x="40" y="160" width="140" height="60" as="geometry"/>
 </mxCell>
 ```
 
-## 2.2 层次布局
+## 2.2 Hierarchical Layout
 
-适用于流程图、决策树等具有层次结构的图表：
+Suitable for flowcharts, decision trees, and other charts with hierarchical structure:
 
 ```
-第0层：根节点（顶部中央）
-第1层：直接子节点
-第2层：孙节点
+Level 0: Root node (top center)
+Level 1: Direct child nodes
+Level 2: Grandchild nodes
 ...
 ```
 
-### 2.2.1 层次布局原则
+### 2.2.1 Hierarchical Layout Principles
 
-1. **父节点位于子节点上方中央**
-2. **同层节点水平排列**
-3. **层间距大于行间距**，便于连线
+1. **Parent nodes located above and centered relative to child nodes**
+2. **Same-level nodes arranged horizontally**
+3. **Level spacing greater than row spacing** for easier connection
 
-### 2.2.2 菱形节点特殊处理
+### 2.2.2 Rhombus Node Special Handling
 
-菱形（决策）节点需要更多水平空间：
+Rhombus (decision) nodes need more horizontal space:
 ```
-菱形宽度 = 140px
-菱形高度 = 80px
-垂直空间预留 = 100px
-```
-
-## 2.3 树形布局
-
-适用于组织架构图、继承关系图等：
-
-```
-根节点：顶部中央
-子节点：均匀分布在父节点下方
-分支角度：保持在45°以内，避免过于分散
+Rhombus width = 140px
+Rhombus height = 80px
+Vertical space reserved = 100px
 ```
 
-### 2.3.1 对齐策略
+## 2.3 Tree Layout
 
-- **奇数子节点**：一个居中，其余对称分布
-- **偶数子节点**：对称分布在中轴线两侧
-
-## 2.4 循环布局
-
-适用于状态图、环形流程等：
+Suitable for organization charts, inheritance relationship diagrams, etc.:
 
 ```
-中心点：(canvas_width/2, canvas_height/2)
-半径：根据元素数量调整
-角度间隔：360° / 元素数量
+Root node: Top center
+Child nodes: Uniformly distributed below parent node
+Branch angle: Keep within 45° to avoid excessive dispersion
 ```
 
-### 2.4.1 计算公式
+### 2.3.1 Alignment Strategy
+
+- **Odd number of child nodes:** One centered, others symmetrically distributed
+- **Even number of child nodes:** Symmetrically distributed on both sides of central axis
+
+## 2.4 Circular Layout
+
+Suitable for state diagrams, circular processes, etc.:
+
+```
+Center point: (canvas_width/2, canvas_height/2)
+Radius: Adjust based on element count
+Angle interval: 360° / element count
+```
+
+### 2.4.1 Calculation Formula
 
 ```
 x = center_x + radius * cos(angle)
@@ -135,102 +135,102 @@ y = center_y + radius * sin(angle)
 
 ---
 
-# 三、容器内布局
+# 3. Container Internal Layout
 
-## 3.1 相对坐标
+## 3.1 Relative Coordinates
 
-容器内的元素使用相对于容器的坐标：
+Elements within containers use coordinates relative to the container:
 
 ```xml
-<!-- 容器 -->
+<!-- Container -->
 <mxCell id="group1" vertex="1" parent="1">
   <mxGeometry x="100" y="100" width="400" height="300" as="geometry"/>
 </mxCell>
 
-<!-- 容器内的元素：坐标相对于group1 -->
+<!-- Elements within container: coordinates relative to group1 -->
 <mxCell id="child1" vertex="1" parent="group1">
   <mxGeometry x="20" y="40" width="100" height="60" as="geometry"/>
 </mxCell>
 ```
 
-## 3.2 泳道布局
+## 3.2 Swimlane Layout
 
-泳道容器通常包含标题栏，子元素需要避开标题栏：
+Swimlane containers typically include title bars; child elements need to avoid title bars:
 
 ```
-startSize = 30px（默认标题栏高度）
-子元素y坐标 >= startSize + padding
+startSize = 30px (default title bar height)
+Child element y coordinate >= startSize + padding
 ```
 
-### 3.2.1 泳道内布局示例
+### 3.2.1 Swimlane Internal Layout Example
 
 ```xml
-<!-- 泳道容器 -->
-<mxCell id="swimlane1" value="泳道1" style="swimlane;startSize=30;" vertex="1" parent="1">
+<!-- Swimlane container -->
+<mxCell id="swimlane1" value="Swimlane 1" style="swimlane;startSize=30;" vertex="1" parent="1">
   <mxGeometry x="100" y="100" width="400" height="300" as="geometry"/>
 </mxCell>
 
-<!-- 泳道内的元素 -->
+<!-- Elements within swimlane -->
 <mxCell id="lane1-n1" vertex="1" parent="swimlane1">
   <mxGeometry x="20" y="40" width="100" height="60" as="geometry"/>
 </mxCell>
 ```
 
-## 3.3 嵌套容器
+## 3.3 Nested Containers
 
-对于多层嵌套的容器，每层的坐标都是相对于其父容器的：
+For multi-layer nested containers, coordinates at each level are relative to its parent container:
 
 ```
-绝对位置 = 父容器位置 + 相对位置
+Absolute position = Parent container position + Relative position
 ```
 
 ---
 
-# 四、避免干涉的策略
+# 4. Strategies to Avoid Interference
 
-## 4.1 检测重叠
+## 4.1 Detecting Overlap
 
-### 4.1.1 矩形碰撞检测
+### 4.1.1 Rectangle Collision Detection
 
-两个矩形发生重叠的条件：
+Condition for two rectangles to overlap:
 
 ```
 (x1 < x2 + width2) AND (x1 + width1 > x2) AND
 (y1 < y2 + height2) AND (y1 + height1 > y2)
 ```
 
-### 4.1.2 安全间距
+### 4.1.2 Safe Spacing
 
-在元素之间预留安全间距：
+Reserve safe spacing between elements:
 
 ```
-最小水平间距 = 40px
-最小垂直间距 = 40px
+Minimum horizontal spacing = 40px
+Minimum vertical spacing = 40px
 ```
 
-## 4.2 处理重叠
+## 4.2 Handling Overlap
 
-### 4.2.1 水平分离
+### 4.2.1 Horizontal Separation
 
-当检测到水平重叠时，将元素移开：
+When horizontal overlap is detected, move element away:
 
 ```
 new_x = existing_x + existing_width + min_spacing
 ```
 
-### 4.2.2 垂直分离
+### 4.2.2 Vertical Separation
 
-当检测到垂直重叠时，将元素下移：
+When vertical overlap is detected, move element down:
 
 ```
 new_y = existing_y + existing_height + min_spacing
 ```
 
-## 4.3 减少线交叉
+## 4.3 Reducing Line Crossings
 
-### 4.3.1 使用正交边
+### 4.3.1 Using Orthogonal Edges
 
-设置边样式为正交路由：
+Set edge style to orthogonal routing:
 
 ```xml
 <mxCell edge="1" source="n1" target="n2"
@@ -239,36 +239,36 @@ new_y = existing_y + existing_height + min_spacing
 </mxCell>
 ```
 
-### 4.3.2 调整节点位置
+### 4.3.2 Adjusting Node Positions
 
-将紧密相连的节点放在相邻位置，减少长线：
+Place tightly connected nodes in adjacent positions to reduce long lines:
 
 ```
-原布局：A(0,0) → B(400,0) → C(400,400)
-优化后：A(0,0) → B(180,0) → C(180,120)
+Original layout: A(0,0) → B(400,0) → C(400,400)
+Optimized: A(0,0) → B(180,0) → C(180,120)
 ```
 
-### 4.3.3 分组相关节点
+### 4.3.3 Grouping Related Nodes
 
-将互相关联的节点放在一起，使用容器进行分组：
+Place related nodes together and use containers for grouping:
 
 ```xml
-<!-- 容器 -->
+<!-- Container -->
 <mxCell id="related-group" style="group;" vertex="1" parent="1">
   <mxGeometry x="100" y="100" width="400" height="200" as="geometry"/>
 </mxCell>
 
-<!-- 相关节点 -->
+<!-- Related nodes -->
 <mxCell id="n1" vertex="1" parent="related-group">...</mxCell>
 <mxCell id="n2" vertex="1" parent="related-group">...</mxCell>
 <mxCell id="n3" vertex="1" parent="related-group">...</mxCell>
 ```
 
-## 4.4 避免线穿过条目
+## 4.4 Avoiding Lines Passing Through Items
 
-### 4.4.1 调整连接点
+### 4.4.1 Adjusting Connection Points
 
-使用 `entryX`/`entryY` 和 `exitX`/`exitY` 控制连接位置：
+Use `entryX`/`entryY` and `exitX`/`exitY` to control connection positions:
 
 ```xml
 <mxCell edge="1" source="n1" target="n2"
@@ -277,9 +277,9 @@ new_y = existing_y + existing_height + min_spacing
 </mxCell>
 ```
 
-### 4.4.2 路由优化
+### 4.4.2 Routing Optimization
 
-让线绕过障碍物，使用额外的路径点：
+Let lines bypass obstacles using additional path points:
 
 ```xml
 <mxGeometry relative="1" as="geometry">
@@ -292,31 +292,31 @@ new_y = existing_y + existing_height + min_spacing
 
 ---
 
-# 五、常见图表布局模式
+# 5. Common Chart Layout Patterns
 
-## 5.1 流程图布局
+## 5.1 Flowchart Layout
 
 ```
-      开始
+      Start
        ↓
-    [步骤1] ←───┐
+    [Step 1] ←───┐
        ↓        │
-    [步骤2]     │ 循环
+    [Step 2]     │ Loop
        ↓        │
-    [条件判断]──┘
+    [Decision]──┘
       ↙    ↘
-   [是]    [否]
+   [Yes]    [No]
     ↓        ↓
-  [继续]  [结束]
+  [Continue]  [End]
 ```
 
-**布局要点**：
-- 垂直方向为主要流向
-- 决策节点放在分叉点
-- 循环返回线路尽量短
-- 并行路径水平排列
+**Layout Points:**
+- Vertical direction as main flow
+- Decision nodes at branch points
+- Loop return lines as short as possible
+- Parallel paths arranged horizontally
 
-## 5.2 组织架构图布局
+## 5.2 Organization Chart Layout
 
 ```
                 CEO
@@ -327,141 +327,141 @@ new_y = existing_y + existing_height + min_spacing
     T1 T2   T3 T4   T5 T6
 ```
 
-**布局要点**：
-- 根节点在顶部中央
-- 子节点对称分布
-- 同层节点水平对齐
-- 使用相同间距
+**Layout Points:**
+- Root node at top center
+- Child nodes symmetrically distributed
+- Same-level nodes horizontally aligned
+- Use same spacing
 
-## 5.3 UML类图布局
+## 5.3 UML Class Diagram Layout
 
 ```
     ┌─────────┐
-    │  类A   │
+    │  Class A   │
     └─────────┘
          ↑
          │
     ┌─────────┐
-    │  类B   │
+    │  Class B   │
     └─────────┘
          ↑
          │
     ┌─────────┐
-    │  类C   │
+    │  Class C   │
     └─────────┘
 ```
 
-**布局要点**：
-- 继承关系自下而上
-- 关联关系尽量水平
-- 接口通常放在关联类旁边
-- 保持类图整洁
+**Layout Points:**
+- Inheritance relationships bottom-to-top
+- Association relationships mostly horizontal
+- Interfaces usually placed next to associated classes
+- Keep class diagrams clean
 
-## 5.4 状态图布局
+## 5.4 State Diagram Layout
 
 ```
       ┌──────┐
-      │ 初始 │
+      │ Initial │
       └──┬───┘
          ↓
       ┌──────┐
-      │ 状态A │◄────┐
+      │ State A │◄────┐
       └──┬───┘     │
          │         │
       ┌──────┐     │
-      │ 状态B │─────┘
+      │ State B │─────┘
       └──┬───┘
          ↓
       ┌──────┐
-      │ 结束 │
+      │ End │
       └──────┘
 ```
 
-**布局要点**：
-- 循环状态放在一起
-- 初始状态在左上角
-- 结束状态在右下角
-- 状态转换方向一致（通常向下或向右）
+**Layout Points:**
+- Loop states placed together
+- Initial state at top-left
+- End state at bottom-right
+- State transition direction consistent (usually downward or rightward)
 
 ---
 
-# 六、调整流程
+# 6. Adjustment Process
 
-## 6.1 分析现有布局
+## 6.1 Analyzing Existing Layout
 
-1. **识别图表类型**：流程图、架构图、类图等
-2. **确定布局风格**：层次、树形、网格等
-3. **标记问题区域**：重叠、交叉、孤儿节点等
-4. **识别关键路径**：主要流程、核心关系
+1. **Identify chart type:** Flowchart, architecture diagram, class diagram, etc.
+2. **Determine layout style:** Hierarchical, tree, grid, etc.
+3. **Mark problem areas:** Overlaps, crossings, orphan nodes, etc.
+4. **Identify key paths:** Main processes, core relationships
 
-## 6.2 规划新布局
+## 6.2 Planning New Layout
 
-1. **计算画布大小**：根据元素数量和布局类型
-2. **确定网格系统**：选择合适的间距
-3. **规划层次结构**：确定节点层级关系
-4. **分配坐标位置**：为每个节点分配位置
+1. **Calculate canvas size:** Based on element count and layout type
+2. **Determine grid system:** Choose appropriate spacing
+3. **Plan hierarchy:** Determine node hierarchy relationships
+4. **Assign coordinate positions:** Assign positions to each node
 
-## 6.3 执行调整
+## 6.3 Executing Adjustments
 
-1. **调整节点位置**：修改 `mxGeometry` 的 `x` 和 `y`
-2. **调整容器内元素**：修改相对坐标
-3. **优化连接线**：必要时调整连接点
-4. **验证结果**：检查是否还有干涉
+1. **Adjust node positions:** Modify `x` and `y` in `mxGeometry`
+2. **Adjust container elements:** Modify relative coordinates
+3. **Optimize connection lines:** Adjust connection points if necessary
+4. **Verify results:** Check for remaining interference
 
-## 6.4 迭代优化
+## 6.4 Iterative Optimization
 
-1. **检查可视性**：所有元素是否可见
-2. **检查可读性**：文本是否清晰
-3. **检查美观性**：布局是否平衡
-4. **微调细节**：处理边缘情况
+1. **Check visibility:** Are all elements visible?
+2. **Check readability:** Is text clear?
+3. **Check aesthetics:** Is layout balanced?
+4. **Fine-tune details:** Handle edge cases
 
 ---
 
-# 七、注意事项
+# 7. Precautions
 
-## 7.1 保持不变的内容
+## 7.1 Content to Keep Unchanged
 
-调整位置时，以下内容**不能修改**：
+When adjusting positions, the following content **cannot be modified:**
 
-- 元素 `value`（显示文本）
-- 元素 `style`（样式定义）
-- 元素 `id`（唯一标识）
-- 边的 `source` 和 `target`（连接关系）
-- 容器的 `parent` 关系
+- Element `value` (display text)
+- Element `style` (style definition)
+- Element `id` (unique identifier)
+- Edge `source` and `target` (connection relationships)
+- Container `parent` relationships
 
-## 7.2 特殊元素处理
+## 7.2 Special Element Handling
 
-### 7.2.1 文本标签
+### 7.2.1 Text Labels
 
-纯文本标签（无边框）的定位：
+Positioning of text-only labels (without borders):
 ```
-x = 关联元素的中心x - 标签宽度/2
-y = 关联元素的顶部 - 标签高度 - 间距
-```
-
-### 7.2.2 注释元素
-
-注释元素应放置在相关元素附近：
-```
-偏移量 = 20px
-位置 = 目标元素的边角 + 偏移量
+x = Related element center x - Label width/2
+y = Related element top - Label height - Spacing
 ```
 
-## 7.3 边界检查
+### 7.2.2 Annotation Elements
 
-确保所有元素在画布范围内：
+Annotation elements should be placed near related elements:
+```
+Offset = 20px
+Position = Target element corner + Offset
+```
+
+## 7.3 Boundary Checking
+
+Ensure all elements are within canvas range:
 
 ```
 x >= 0 AND x + width <= canvas_width
 y >= 0 AND y + height <= canvas_height
 ```
 
-## 7.4 保存原位置
+## 7.4 Saving Original Positions
 
-建议在修改前备份原位置信息：
+It's recommended to backup original position information before modification:
 
 ```xml
-<!-- 原位置作为注释保留 -->
+<!-- Keep original position as comment -->
 <!-- original: x=100,y=200 -->
 <mxCell id="n1" vertex="1" parent="1">
   <mxGeometry x="150" y="180" width="140" height="60" as="geometry"/>
@@ -470,8 +470,8 @@ y >= 0 AND y + height <= canvas_height
 
 ---
 
-# 八、参考资源
+# 8. Reference Resources
 
-> 详细的 draw.io XML 格式说明请参考：
+> For detailed draw.io XML format explanations, please refer to:
 > - [drawio-format-adapter/SKILL.md](../drawio-format-adapter/SKILL.md)
-> - [reference/xml-reference.md](../../reference/xml-reference.md)
+> - [reference/xml-reference.md](reference/xml-reference.md)

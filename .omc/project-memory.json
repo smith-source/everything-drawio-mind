@@ -74,20 +74,50 @@
   "hotPaths": [
     {
       "path": "sub-skills/drawio-format-adapter/SKILL.md",
-      "accessCount": 22,
-      "lastAccessed": 1777454100468,
-      "type": "file"
-    },
-    {
-      "path": "reference/xml-reference.md",
-      "accessCount": 2,
-      "lastAccessed": 1777451066331,
+      "accessCount": 28,
+      "lastAccessed": 1777461315059,
       "type": "file"
     },
     {
       "path": "sub-skills/drawio-position-adjuster/SKILL.md",
-      "accessCount": 2,
-      "lastAccessed": 1777454153570,
+      "accessCount": 8,
+      "lastAccessed": 1777461475635,
+      "type": "file"
+    },
+    {
+      "path": "sub-skills/logic-organizer/SKILL.md",
+      "accessCount": 5,
+      "lastAccessed": 1777461668552,
+      "type": "file"
+    },
+    {
+      "path": "sub-skills/drawio-xml-beautifier/SKILL.md",
+      "accessCount": 5,
+      "lastAccessed": 1777461668755,
+      "type": "file"
+    },
+    {
+      "path": "reference/xml-reference.md",
+      "accessCount": 3,
+      "lastAccessed": 1777460170871,
+      "type": "file"
+    },
+    {
+      "path": "SKILL.md",
+      "accessCount": 3,
+      "lastAccessed": 1777461202947,
+      "type": "file"
+    },
+    {
+      "path": "reference/mermaid-reference.md",
+      "accessCount": 1,
+      "lastAccessed": 1777460170601,
+      "type": "file"
+    },
+    {
+      "path": "reference/style-reference.md",
+      "accessCount": 1,
+      "lastAccessed": 1777460172137,
       "type": "file"
     }
   ],

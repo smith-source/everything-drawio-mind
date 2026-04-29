@@ -1,22 +1,22 @@
 ---
 name: drawio-format-adapter
-description: draw.io XML 格式适配器。将逻辑整理后的内容转换为标准XML格式，确保标签语义正确、嵌套规范。
+description: draw.io XML format adapter. Converts logically organized content into standard XML format, ensuring correct tag semantics and standardized nesting.
 ---
 
 
-# draw.io (diagrams.net) XML 格式详细说明文档
+# draw.io (diagrams.net) XML Format Detailed Documentation
 
-本文档详细说明 draw.io XML 文件的结构、语法规则及使用方法，便于开发人员理解和使用 draw.io 的 XML 格式进行图形的程序化生成与修改。
+This document provides detailed explanations of draw.io XML file structure, syntax rules, and usage methods, facilitating developers' understanding and use of draw.io XML format for programmatic generation and modification of graphics.
 
-> **重要提示**：本文档重点说明XML文件结构和核心元素属性。首先阅读 [reference/xml-reference.md](../../reference/xml-reference.md)。详细的样式属性、HTML标签使用、边连接方式、容器分组、图层管理等内容请参考 [reference/xml-reference.md](../../reference/xml-reference.md)。
+> **Important Note:** This document focuses on XML file structure and core element attributes. First read [reference/xml-reference.md](.reference/xml-reference.md). For detailed style properties, HTML tag usage, edge connections, container grouping, layer management, and other content, please refer to [reference/xml-reference.md](.reference/xml-reference.md).
 
 ---
 
-# 一、XML文件结构定义
+# 1. XML File Structure Definition
 
-## 1.1 文件整体结构
+## 1.1 Overall File Structure
 
-draw.io XML 文件采用层次化结构，从根元素到最底层图形元素形成完整的树形结构：
+draw.io XML files use a hierarchical structure, forming a complete tree structure from the root element to the lowest-level graphic elements:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -42,101 +42,101 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <!-- 图形元素定义 -->
+        <!-- Graphic element definitions -->
       </root>
     </mxGraphModel>
   </diagram>
 </mxfile>
 ```
 
-## 1.2 根元素 mxfile
+## 1.2 Root Element mxfile
 
-**定义**：XML 文档的根元素，包含一个或多个 diagram 元素。
+**Definition:** The root element of the XML document, containing one or more diagram elements.
 
-**属性说明**：
+**Attribute Description:**
 
-| 属性名 | 数据类型 | 是否必需 | 说明 | 默认值 |
+| Attribute Name | Data Type | Required | Description | Default Value |
 |--------|----------|----------|------|--------|
-| version | string | 否 | 文件格式版本 | 无 |
-| host | string | 否 | 创建该文件的应用程序 | 无 |
-| modified | string | 否 | 最后修改时间（ISO 8601格式） | 无 |
-| agent | string | 否 | 创建该文件的客户端信息 | 无 |
-| etag | string | 否 | 实体标签，用于缓存控制 | 无 |
-| type | string | 否 | 文件类型标识 | 无 |
+| version | string | No | File format version | None |
+| host | string | No | Application that created this file | None |
+| modified | string | No | Last modification time (ISO 8601 format) | None |
+| agent | string | No | Client information that created this file | None |
+| etag | string | No | Entity tag for cache control | None |
+| type | string | No | File type identifier | None |
 
-**示例**：
+**Example:**
 ```xml
 <mxfile host="app.diagrams.net" modified="2024-01-15T08:30:00.000Z" agent="5.0" version="21.0.0" etag="abc123" type="device">
 ```
 
-## 1.3 diagram 元素
+## 1.3 diagram Element
 
-**定义**：表示一个独立的绘图页面，一个 mxfile 可以包含多个 diagram 元素。
+**Definition:** Represents an independent drawing page; a mxfile can contain multiple diagram elements.
 
-**属性说明**：
+**Attribute Description:**
 
-| 属性名 | 数据类型 | 是否必需 | 说明 | 默认值 |
+| Attribute Name | Data Type | Required | Description | Default Value |
 |--------|----------|----------|------|--------|
-| name | string | 是 | 页面名称，显示在页面标签上 | "Page-1" |
-| id | string | 是 | 页面唯一标识符 | 自动生成 |
+| name | string | Yes | Page name, displayed on page tab | "Page-1" |
+| id | string | Yes | Page unique identifier | Auto-generated |
 
-**子元素**：
-- `mxGraphModel`：包含实际的图形数据（必需且唯一）
+**Child Elements:**
+- `mxGraphModel`: Contains actual graphic data (required and unique)
 
-**多页面示例**：
+**Multi-page Example:**
 ```xml
 <mxfile>
-  <diagram name="架构图" id="page1">
+  <diagram name="Architecture Diagram" id="page1">
     <mxGraphModel>...</mxGraphModel>
   </diagram>
-  <diagram name="流程图" id="page2">
+  <diagram name="Flowchart" id="page2">
     <mxGraphModel>...</mxGraphModel>
   </diagram>
 </mxfile>
 ```
 
-## 1.4 mxGraphModel 元素
+## 1.4 mxGraphModel Element
 
-**定义**：图形模型的核心容器，定义画布的全局属性和坐标系统。
+**Definition:** The core container of the graphic model, defining global canvas attributes and coordinate system.
 
-**属性说明**：
+**Attribute Description:**
 
-| 属性名 | 数据类型 | 取值范围 | 默认值 | 说明 |
+| Attribute Name | Data Type | Range | Default Value | Description |
 |--------|----------|----------|--------|------|
-| dx | number | 任意数值 | 1422 | 视图水平偏移量（像素） |
-| dy | number | 任意数值 | 762 | 视图垂直偏移量（像素） |
-| grid | boolean | 0, 1 | 1 | 是否显示网格 |
-| gridSize | number | > 0 | 10 | 网格大小（像素） |
-| guides | boolean | 0, 1 | 1 | 是否显示对齐辅助线 |
-| tooltips | boolean | 0, 1 | 1 | 是否启用工具提示 |
-| connect | boolean | 0, 1 | 1 | 是否启用连接功能 |
-| arrows | boolean | 0, 1 | 1 | 是否显示箭头 |
-| fold | boolean | 0, 1 | 1 | 是否启用折叠功能 |
-| page | boolean | 0, 1 | 1 | 是否显示页面边界 |
-| pageScale | number | > 0 | 1 | 页面缩放比例 |
-| pageWidth | number | > 0 | 827 | 页面宽度（像素，A4纸约827px） |
-| pageHeight | number | > 0 | 1169 | 页面高度（像素，A4纸约1169px） |
-| math | boolean | 0, 1 | 0 | 是否启用数学排版（LaTeX支持） |
-| shadow | boolean | 0, 1 | 0 | 是否显示阴影效果 |
+| dx | number | Any value | 1422 | View horizontal offset (pixels) |
+| dy | number | Any value | 762 | View vertical offset (pixels) |
+| grid | boolean | 0, 1 | 1 | Whether to display grid |
+| gridSize | number | > 0 | 10 | Grid size (pixels) |
+| guides | boolean | 0, 1 | 1 | Whether to display alignment guides |
+| tooltips | boolean | 0, 1 | 1 | Whether to enable tooltips |
+| connect | boolean | 0, 1 | 1 | Whether to enable connection function |
+| arrows | boolean | 0, 1 | 1 | Whether to display arrows |
+| fold | boolean | 0, 1 | 1 | Whether to enable fold function |
+| page | boolean | 0, 1 | 1 | Whether to display page boundaries |
+| pageScale | number | > 0 | 1 | Page zoom ratio |
+| pageWidth | number | > 0 | 827 | Page width (pixels, A4 paper approx 827px) |
+| pageHeight | number | > 0 | 1169 | Page height (pixels, A4 paper approx 1169px) |
+| math | boolean | 0, 1 | 0 | Whether to enable math typesetting (LaTeX support) |
+| shadow | boolean | 0, 1 | 0 | Whether to display shadow effects |
 
-**子元素**：
-- `root`：包含所有图形元素的根容器（必需且唯一）
+**Child Elements:**
+- `root`: Container containing all graphic elements (required and unique)
 
-## 1.5 root 元素
+## 1.5 root Element
 
-**定义**：所有图形元素的容器，采用扁平化存储结构。
+**Definition:** Container for all graphic elements, using a flat storage structure.
 
-**子元素**：
-- 第0层：`mxCell id="0"` - 根节点，无实际图形意义
-- 第1层：`mxCell id="1" parent="0"` - 默认父容器，所有顶层元素的父节点
-- 其他层：实际的图形元素（节点和边）
+**Child Elements:**
+- Level 0: `mxCell id="0"` - Root node, no actual graphic meaning
+- Level 1: `mxCell id="1" parent="0"` - Default parent container, parent of all top-level elements
+- Other levels: Actual graphic elements (nodes and edges)
 
-**结构示例**：
+**Structure Example:**
 ```xml
 <root>
   <mxCell id="0" />
   <mxCell id="1" parent="0" />
-  <!-- 以下为用户创建的图形元素 -->
+  <!-- User-created graphic elements below -->
   <mxCell id="2" vertex="1" parent="1">...</mxCell>
   <mxCell id="3" vertex="1" parent="1">...</mxCell>
   <mxCell id="4" edge="1" parent="1" source="2" target="3">...</mxCell>
@@ -145,80 +145,80 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 
 ---
 
-# 二、核心元素属性说明
+# 2. Core Element Attribute Description
 
-## 2.1 mxCell 元素
+## 2.1 mxCell Element
 
-**定义**：mxCell 是 draw.io 中最基本的图形单元，所有可见图形（包括节点、边、分组）都是 mxCell 的实例。
+**Definition:** mxCell is the most basic graphic unit in draw.io; all visible graphics (including nodes, edges, groups) are instances of mxCell.
 
-**属性说明**：
+**Attribute Description:**
 
-### 2.1.1 通用属性
+### 2.1.1 Common Attributes
 
-| 属性名 | 数据类型 | 是否必需 | 取值范围 | 默认值 | 说明 |
+| Attribute Name | Data Type | Required | Range | Default Value | Description |
 |--------|----------|----------|----------|--------|------|
-| id | string | 是 | 唯一字符串 | 无 | 元素唯一标识符，在整个文档中必须唯一 |
-| value | string | 否 | 任意文本 | "" | 显示文本内容，支持 HTML 实体编码和HTML标签 |
-| style | string | 否 | 样式字符串 | "" | 样式定义，多个键值对用分号分隔 |
-| parent | string | 是 | 父元素ID | 无 | 父元素ID，决定元素层级关系 |
-| visible | boolean | 否 | 0, 1 | 1 | 是否可见 |
-| collapsed | boolean | 否 | 0, 1 | 0 | 是否折叠（用于分组） |
-| connectable | boolean | 否 | 0, 1 | 1 | 是否可连接 |
-| source | string | 条件必需 | 节点ID | 无 | 边的源节点ID（仅边需要） |
-| target | string | 条件必需 | 节点ID | 无 | 边的目标节点ID（仅边需要） |
-| edge | boolean | 条件必需 | 0, 1 | 0 | 标记为边（边必需） |
-| vertex | boolean | 条件必需 | 0, 1 | 0 | 标记为节点（节点必需） |
-| placeholde | boolean | 否 | 0, 1 | 0 | 是否使用占位符 |
+| id | string | Yes | Unique string | None | Element unique identifier, must be unique throughout the document |
+| value | string | No | Any text | "" | Display text content, supports HTML entity encoding and HTML tags |
+| style | string | No | Style string | "" | Style definition, multiple key-value pairs separated by semicolons |
+| parent | string | Yes | Parent element ID | None | Parent element ID, determines element hierarchical relationship |
+| visible | boolean | No | 0, 1 | 1 | Whether visible |
+| collapsed | boolean | No | 0, 1 | 0 | Whether collapsed (for groups) |
+| connectable | boolean | No | 0, 1 | 1 | Whether connectable |
+| source | string | Conditionally required | Node ID | None | Edge's source node ID (only edges need this) |
+| target | string | Conditionally required | Node ID | None | Edge's target node ID (only edges need this) |
+| edge | boolean | Conditionally required | 0, 1 | 0 | Marked as edge (required for edges) |
+| vertex | boolean | Conditionally required | 0, 1 | 0 | Marked as node (required for nodes) |
+| placeholder | boolean | No | 0, 1 | 0 | Whether to use placeholder |
 
-### 2.1.2 节点特有属性（vertex="1"）
+### 2.1.2 Node-specific Attributes (vertex="1")
 
-| 属性名 | 数据类型 | 说明 |
+| Attribute Name | Data Type | Description |
 |--------|----------|------|
-| vertex | boolean | 必须设置为 1，标识这是一个节点 |
+| vertex | boolean | Must be set to 1, identifies this as a node |
 
-### 2.1.3 边特有属性（edge="1"）
+### 2.1.3 Edge-specific Attributes (edge="1")
 
-| 属性名 | 数据类型 | 是否必需 | 说明 |
+| Attribute Name | Data Type | Required | Description |
 |--------|----------|----------|------|
-| edge | boolean | 是 | 必须设置为 1，标识这是一条边 |
-| source | string | 是 | 源节点ID |
-| target | string | 是 | 目标节点ID |
-| value | string | 否 | 边上的标签文本 |
+| edge | boolean | Yes | Must be set to 1, identifies this as an edge |
+| source | string | Yes | Source node ID |
+| target | string | Yes | Target node ID |
+| value | string | No | Label text on edge |
 
-## 2.2 mxGeometry 元素
+## 2.2 mxGeometry Element
 
-**定义**：定义图形元素的几何位置和尺寸信息。
+**Definition:** Defines geometric position and dimension information for graphic elements.
 
-**属性说明**：
+**Attribute Description:**
 
-### 2.2.1 节点几何属性
+### 2.2.1 Node Geometric Attributes
 
-| 属性名 | 数据类型 | 是否必需 | 取值范围 | 默认值 | 说明 |
+| Attribute Name | Data Type | Required | Range | Default Value | Description |
 |--------|----------|----------|----------|--------|------|
-| x | number | 否 | 任意数值 | 0 | 元素左上角 X 坐标（像素） |
-| y | number | 否 | 任意数值 | 0 | 元素左上角 Y 坐标（像素） |
-| width | number | 否 | ≥ 0 | 0 | 元素宽度（像素） |
-| height | number | 否 | ≥ 0 | 0 | 元素高度（像素） |
-| as | string | 是 | "geometry" | 无 | 固定值，标识这是几何信息 |
-| relative | boolean | 否 | 0, 1 | 0 | 是否使用相对坐标 |
+| x | number | No | Any value | 0 | Element top-left X coordinate (pixels) |
+| y | number | No | Any value | 0 | Element top-left Y coordinate (pixels) |
+| width | number | No | ≥ 0 | 0 | Element width (pixels) |
+| height | number | No | ≥ 0 | 0 | Element height (pixels) |
+| as | string | Yes | "geometry" | None | Fixed value, identifies this as geometric information |
+| relative | boolean | No | 0, 1 | 0 | Whether to use relative coordinates |
 
-### 2.2.2 边几何属性
+### 2.2.2 Edge Geometric Attributes
 
-| 属性名 | 数据类型 | 是否必需 | 取值范围 | 默认值 | 说明 |
+| Attribute Name | Data Type | Required | Range | Default Value | Description |
 |--------|----------|----------|----------|--------|------|
-| relative | boolean | 是 | 0, 1 | 1 | 边必须使用相对坐标（设为1） |
-| as | string | 是 | "geometry" | 无 | 固定值 |
+| relative | boolean | Yes | 0, 1 | 1 | Edge must use relative coordinates (set to 1) |
+| as | string | Yes | "geometry" | None | Fixed value |
 
-**边的 mxGeometry 子元素**：
+**Edge mxGeometry Child Elements:**
 
-| 子元素 | 说明 |
+| Child Element | Description |
 |--------|------|
-| mxPoint (as="sourcePoint") | 源点坐标（当连接点不在节点中心时使用） |
-| mxPoint (as="targetPoint") | 目标点坐标 |
-| mxPoint (as="offset") | 标签偏移量 |
-| Array (as="points") | 路径点数组，定义折线路径 |
+| mxPoint (as="sourcePoint") | Source point coordinates (used when connection point is not at node center) |
+| mxPoint (as="targetPoint") | Target point coordinates |
+| mxPoint (as="offset") | Label offset |
+| Array (as="points") | Path point array, defining polyline path |
 
-**边几何示例**：
+**Edge Geometry Example:**
 ```xml
 <mxGeometry relative="1" as="geometry">
   <Array as="points">
@@ -228,101 +228,101 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 </mxGeometry>
 ```
 
-### 2.2.3 mxPoint 元素
+### 2.2.3 mxPoint Element
 
-**定义**：表示二维坐标点。
+**Definition:** Represents a 2D coordinate point.
 
-**属性说明**：
+**Attribute Description:**
 
-| 属性名 | 数据类型 | 是否必需 | 说明 |
+| Attribute Name | Data Type | Required | Description |
 |--------|----------|----------|------|
-| x | number | 是 | X 坐标 |
-| y | number | 是 | Y 坐标 |
-| as | string | 条件必需 | 用途标识（sourcePoint/targetPoint/offset） |
+| x | number | Yes | X coordinate |
+| y | number | Yes | Y coordinate |
+| as | string | Conditionally required | Purpose identifier (sourcePoint/targetPoint/offset) |
 
-## 2.3 Array 元素
+## 2.3 Array Element
 
-**定义**：用于存储边的路径点数组。
+**Definition:** Used to store edge path point arrays.
 
-**属性说明**：
+**Attribute Description:**
 
-| 属性名 | 数据类型 | 是否必需 | 说明 |
+| Attribute Name | Data Type | Required | Description |
 |--------|----------|----------|------|
-| as | string | 是 | 固定值 "points" |
+| as | string | Yes | Fixed value "points" |
 
-**子元素**：
-- 多个 `mxPoint` 元素，定义折线路径的各个转折点
+**Child Elements:**
+- Multiple `mxPoint` elements, defining various turning points of polyline path
 
 ---
 
-# 三、常用图形元素的XML表示
+# 3. XML Representation of Common Graphic Elements
 
-## 3.1 基本形状
+## 3.1 Basic Shapes
 
-> 详见：[reference/xml-reference.md 中的常用样式](../../reference/xml-reference.md#常用样式)
+> See also: [Common styles in reference/xml-reference.md](.reference/xml-reference.md#common-styles)
 
-常用的基本形状包括矩形、椭圆、圆形、菱形、圆柱体等。标准示例请参考 xml-reference.md 文件。
+Common basic shapes include rectangle, ellipse, circle, rhombus, cylinder, etc. Standard examples can be found in xml-reference.md.
 
-### 3.1.1 矩形（Rectangle）
+### 3.1.1 Rectangle
 
 ```xml
-<mxCell id="rect1" value="矩形" vertex="1" parent="1">
+<mxCell id="rect1" value="Rectangle" vertex="1" parent="1">
   <mxGeometry x="100" y="100" width="120" height="60" as="geometry"/>
 </mxCell>
 ```
 
-### 3.1.2 圆形/椭圆（Ellipse/Circle）
+### 3.1.2 Circle/Ellipse
 
 ```xml
-<mxCell id="diamond1" value="菱形" vertex="1" parent="1"
+<mxCell id="diamond1" value="Diamond" vertex="1" parent="1"
   style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;">
   <mxGeometry x="100" y="250" width="100" height="100" as="geometry"/>
 </mxCell>
 ```
 
-### 3.1.5 圆柱体（Cylinder）
+### 3.1.5 Cylinder
 
 ```xml
-<mxCell id="cylinder1" value="数据库" vertex="1" parent="1"
+<mxCell id="cylinder1" value="Database" vertex="1" parent="1"
   style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;">
   <mxGeometry x="300" y="250" width="100" height="80" as="geometry"/>
 </mxCell>
 ```
 
-### 3.1.6 云形（Cloud）
+### 3.1.6 Cloud Shape
 
 ```xml
-<mxCell id="cloud1" value="云端" vertex="1" parent="1"
+<mxCell id="cloud1" value="Cloud" vertex="1" parent="1"
   style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;">
   <mxGeometry x="500" y="250" width="120" height="80" as="geometry"/>
 </mxCell>
 ```
 
-### 3.1.7 文档/页面（Document）
+### 3.1.7 Document/Page
 
 ```xml
-<mxCell id="doc1" value="文档" vertex="1" parent="1"
+<mxCell id="doc1" value="Document" vertex="1" parent="1"
   style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#ffff88;strokeColor=#36393d;">
   <mxGeometry x="100" y="400" width="80" height="100" as="geometry"/>
 </mxCell>
 ```
 
-### 3.1.8 数据存储（Data Storage）
+### 3.1.8 Data Storage
 
 ```xml
-<mxCell id="storage1" value="数据存储" vertex="1" parent="1"
+<mxCell id="storage1" value="Data Storage" vertex="1" parent="1"
   style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=none;strokeColor=#666666;">
   <mxGeometry x="300" y="400" width="100" height="60" as="geometry"/>
 </mxCell>
 ```
 
-## 3.2 连接线（边）
+## 3.2 Connector Lines (Edges)
 
-> 详见：[xml-reference.md 中的边连接说明](../../reference/xml-reference.md#edges)
+> See also: [Edge connection description in xml-reference.md](.reference/xml-reference.md#edges)
 
-连接线（边）用于连接各个节点。常用样式包括直线、带箭头的连接、虚线、折线等。详细示例和自动路由说明请参考 xml-reference.md。
+Connector lines (edges) are used to connect various nodes. Common styles include straight lines, arrowed connections, dashed lines, polylines, etc. Detailed examples and automatic routing explanations can be found in xml-reference.md.
 
-### 基本边结构
+### Basic Edge Structure
 
 ```xml
 <mxCell id="edge1" edge="1" parent="1" source="rect1" target="ellipse1">
@@ -330,19 +330,19 @@ draw.io XML 文件采用层次化结构，从根元素到最底层图形元素�
 </mxCell>
 ```
 
-**注意**：每个边的 `mxCell` 必须包含 `<mxGeometry relative="1" as="geometry" />` 子元素。
+**Note:** Each edge's `mxCell` must contain a `<mxGeometry relative="1" as="geometry" />` child element.
 
-## 3.3 泳道图元素
+## 3.3 Swimlane Diagram Elements
 
-> 详见：[xml-reference.md 中的容器和分组](../../reference/xml-reference.md#containers-and-groups)
+> See also: [Containers and groups in xml-reference.md](.reference/xml-reference.md#containers-and-groups)
 
-泳道图用于跨职能流程图。包括基本泳道、垂直泳道、BPMN风格泳道等。详细用法请参考 xml-reference.md。
+Swimlane diagrams are used for cross-functional flowcharts. Include basic swimlanes, vertical swimlanes, BPMN-style swimlanes, etc. Detailed usage can be found in xml-reference.md.
 
-## 3.4 UML 元素
+## 3.4 UML Elements
 
-UML 类图、接口、关系（继承、实现、关联、组合等）可以使用专门的样式实现。示例请参考 xml-reference.md 中的样式说明。
+UML class diagrams, interfaces, relationships (inheritance, implementation, association, composition, etc.) can be implemented using specialized styles. Examples can be found in xml-reference.md style descriptions.
 
-### 基本UML类结构
+### Basic UML Class Structure
 
 ```xml
 <mxCell id="class1" value="&lt;b&gt;ClassName&lt;/b&gt;&#xa;- attribute: Type&#xa;+ method(): ReturnType"
@@ -352,23 +352,23 @@ UML 类图、接口、关系（继承、实现、关联、组合等）可以使�
 </mxCell>
 ```
 
-## 3.5 流程图元素
+## 3.5 Flowchart Elements
 
-标准流程图元素包括：开始/结束（圆角矩形）、处理（矩形）、判断（菱形）、输入/输出（平行四边形）等。这些都可以通过不同的形状样式实现。
+Standard flowchart elements include: start/end (rounded rectangle), process (rectangle), decision (rhombus), input/output (parallelogram), etc. These can all be implemented through different shape styles.
 
-### 开始节点
+### Start Node
 
 ```xml
-<mxCell id="start1" value="开始" vertex="1" parent="1"
+<mxCell id="start1" value="Start" vertex="1" parent="1"
   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=50;">
   <mxGeometry x="100" y="100" width="80" height="40" as="geometry"/>
 </mxCell>
 ```
 
-### 判断节点
+### Decision Node
 
 ```xml
-<mxCell id="decision1" value="判断?" vertex="1" parent="1"
+<mxCell id="decision1" value="Decision?" vertex="1" parent="1"
   style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;">
   <mxGeometry x="450" y="90" width="80" height="80" as="geometry"/>
 </mxCell>
@@ -376,166 +376,166 @@ UML 类图、接口、关系（继承、实现、关联、组合等）可以使�
 
 ---
 
-# 四、样式定义（style属性）详解
+# 4. Style Definition (style attribute) Detailed Explanation
 
-> 详见：[xml-reference.md 中的HTML标签使用说明](../../reference/xml-reference.md#html-labels)
+> See also: [HTML tag usage explanation in xml-reference.md](.reference/xml-reference.md#html-labels)
 
-**重要提示**：当使用HTML标签（如 `<b>`, `<br>`, `<i>`, `<u>` 等）时，必须在style中包含 `html=1`。
+**Important Note:** When using HTML tags (such as `<b>`, `<br>`, `<i>`, `<u>`, etc.), you must include `html=1` in the style.
 
-## 4.1 样式语法规则
+## 4.1 Style Syntax Rules
 
-### 4.1.1 基本格式
+### 4.1.1 Basic Format
 
-样式属性是一个分号分隔的键值对字符串：
+The style attribute is a semicolon-separated key-value pair string:
 
 ```
 key1=value1;key2=value2;key3=value3;
 ```
 
-**规则说明**：
-1. 每个键值对以分号 `;` 结尾
-2. 键名和值之间用等号 `=` 连接
-3. 键名区分大小写
-4. 值可以是字符串、数字或布尔值（0/1）
-5. 最后一个键值对后的分号可以省略，但建议保留
+**Rule Description:**
+1. Each key-value pair ends with a semicolon `;`
+2. Key name and value are connected with an equals sign `=`
+3. Key names are case-sensitive
+4. Values can be strings, numbers, or booleans (0/1)
+5. The semicolon after the last key-value pair can be omitted, but it's recommended to keep it
 
-### 4.1.2 样式继承与覆盖
+### 4.1.2 Style Inheritance and Overriding
 
-- 子元素继承父元素的样式
-- 后定义的样式覆盖先定义的相同样式
-- 使用 `;` 分隔多个样式定义
+- Child elements inherit parent element styles
+- Later-defined styles override earlier-defined identical styles
+- Use `;` to separate multiple style definitions
 
-## 4.2 常用样式键值对
+## 4.2 Common Style Key-Value Pairs
 
-> 详见：[xml-reference.md 中的样式属性说明](../../reference/xml-reference.md#style-properties)
+> See also: [Style property description in xml-reference.md](.reference/xml-reference.md#style-properties)
 
-样式属性包括形状、填充、边框、文本、边/箭头、连接点、容器/分组、图片等类型。完整表格请参考 xml-reference.md。
+Style properties include shape, fill, stroke, text, edge/arrow, connection points, container/grouping, image, and other types. Complete tables can be found in xml-reference.md.
 
-**常用样式键值对速览**：
-- 形状样式：`shape`, `rounded`, `aspect`
-- 填充样式：`fillColor`, `gradientColor`, `shadow`
-- 边框样式：`strokeColor`, `strokeWidth`, `dashed`
-- 文本样式：`fontColor`, `fontSize`, `fontStyle`, `align`, `html`
-- 边样式：`endArrow`, `edgeStyle`, `curved`
-- 容器样式：`container`, `collapsible`, `startSize`
+**Quick reference for common style key-value pairs:**
+- Shape styles: `shape`, `rounded`, `aspect`
+- Fill styles: `fillColor`, `gradientColor`, `shadow`
+- Stroke styles: `strokeColor`, `strokeWidth`, `dashed`
+- Text styles: `fontColor`, `fontSize`, `fontStyle`, `align`, `html`
+- Edge styles: `endArrow`, `edgeStyle`, `curved`
+- Container styles: `container`, `collapsible`, `startSize`
 
 ---
 
-# 五、特殊功能实现方式
+# 5. Implementation of Special Features
 
-## 5.1 分组（Grouping）
+## 5.1 Grouping
 
-> 详见：[xml-reference.md 中的容器和分组](../../reference/xml-reference.md#containers-and-groups)
+> See also: [Containers and groups in xml-reference.md](.reference/xml-reference.md#containers-and-groups)
 
-分组是将多个元素组织在一起，可以统一移动、缩放和折叠。
+Grouping organizes multiple elements together for unified movement, scaling, and collapsing.
 
-### 基本分组结构
+### Basic Grouping Structure
 
 ```xml
-<!-- 分组容器 -->
-<mxCell id="group1" value="分组标题" vertex="1" parent="1"
+<!-- Group container -->
+<mxCell id="group1" value="Group Title" vertex="1" parent="1"
   style="group;fillColor=none;strokeColor=default;verticalAlign=top;fontStyle=1;"
   connectable="0" collapsible="1">
   <mxGeometry x="100" y="100" width="300" height="200" as="geometry"/>
 </mxCell>
 
-<!-- 分组内的子元素，parent指向分组 -->
-<mxCell id="child1" value="子元素1" vertex="1" parent="group1"
+<!-- Child elements in group, parent points to group -->
+<mxCell id="child1" value="Child Element 1" vertex="1" parent="group1"
   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;">
   <mxGeometry x="20" y="40" width="100" height="60" as="geometry"/>
 </mxCell>
 ```
 
-**关键点**：
-- 分组容器使用 `style="group"`
-- 子元素的 `parent` 属性指向分组容器的 ID
-- 子元素的几何坐标是相对于分组的
+**Key Points:**
+- Group container uses `style="group"`
+- Child elements' `parent` attribute points to the group container's ID
+- Child elements' geometric coordinates are relative to the group
 
-## 5.2 折叠（Folding）
+## 5.2 Folding
 
-可折叠容器使用 `collapsible=1` 和 `collapsed` 属性控制折叠状态。
+Collapsible containers use `collapsible=1` and `collapsed` attributes to control fold state.
 
 ```xml
-<mxCell id="foldable1" value="可折叠容器" vertex="1" parent="1"
+<mxCell id="foldable1" value="Collapsible Container" vertex="1" parent="1"
   style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;startSize=30;collapsible=1;"
   collapsed="0">
   <mxGeometry x="100" y="100" width="200" height="150" as="geometry"/>
 </mxCell>
 ```
 
-**属性说明**：
-- `collapsible=1`：启用折叠功能
-- `collapsed="0"`：初始展开状态（0=展开，1=折叠）
-- `startSize`：折叠后保留的标题栏大小
+**Attribute Description:**
+- `collapsible=1`: Enable folding function
+- `collapsed="0"`: Initial expanded state (0=expanded, 1=collapsed)
+- `startSize`: Title bar size retained after folding
 
-## 5.3 图层（Layers）
+## 5.3 Layers
 
-> 详见：[xml-reference.md 中的图层说明](../../reference/xml-reference.md#layers)
+> See also: [Layer description in xml-reference.md](.reference/xml-reference.md#layers)
 
-图层控制可见性和z-order。每个元素属于一个图层，可以通过切换图层来控制元素的显示。
+Layers control visibility and z-order. Each element belongs to a layer; element display can be controlled by switching layers.
 
 ```xml
 <mxGraphModel>
   <root>
     <mxCell id="0"/>
     <mxCell id="1" parent="0"/>
-    <mxCell id="2" value="图层名" parent="0"/>
-    <!-- 图层2中的元素 -->
-    <mxCell id="20" value="节点" style="..." vertex="1" parent="2">
+    <mxCell id="2" value="Layer Name" parent="0"/>
+    <!-- Elements in layer 2 -->
+    <mxCell id="20" value="Node" style="..." vertex="1" parent="2">
       <mxGeometry x="100" y="100" width="120" height="60" as="geometry"/>
     </mxCell>
   </root>
 </mxGraphModel>
 ```
 
-## 5.4 超链接（Hyperlinks）
+## 5.4 Hyperlinks
 
-通过 `link` 属性为节点添加超链接。
+Add hyperlinks to nodes via the `link` attribute.
 
 ```xml
-<mxCell id="link1" value="点击访问" vertex="1" parent="1"
+<mxCell id="link1" value="Click to Visit" vertex="1" parent="1"
   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000FF;underline=1;"
   link="https://www.example.com">
   <mxGeometry x="100" y="100" width="120" height="40" as="geometry"/>
 </mxCell>
 ```
 
-**属性说明**：
-- `link`：目标URL或内部页面引用
-- `fontColor=#0000FF` 和 `underline=1`：视觉提示这是链接
+**Attribute Description:**
+- `link`: Target URL or internal page reference
+- `fontColor=#0000FF` and `underline=1`: Visual cue indicating this is a link
 
-## 5.5 工具提示（Tooltips）
+## 5.5 Tooltips
 
-通过 `tooltip` 属性为节点添加悬停提示。
+Add hover tooltips to nodes via the `tooltip` attribute.
 
 ```xml
-<mxCell id="tooltip1" value="悬停查看" vertex="1" parent="1"
+<mxCell id="tooltip1" value="Hover to View" vertex="1" parent="1"
   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;"
-  tooltip="这是详细的工具提示信息">
+  tooltip="This is detailed tooltip information">
   <mxGeometry x="100" y="200" width="120" height="40" as="geometry"/>
 </mxCell>
 ```
 
-## 5.6 占位符（Placeholders）
+## 5.6 Placeholders
 
-> 详见：[xml-reference.md 中的元数据和占位符](../../reference/xml-reference.md#metadata-and-placeholders)
+> See also: [Metadata and placeholders in xml-reference.md](.reference/xml-reference.md#metadata-and-placeholders)
 
-占位符允许在文本中使用 `%propertyName%` 语法引用元素的属性值。
+Placeholders allow referencing element attribute values in text using `%propertyName%` syntax.
 
 ```xml
-<mxCell id="placeholder1" value="名称: %name%" vertex="1" parent="1"
+<mxCell id="placeholder1" value="Name: %name%" vertex="1" parent="1"
   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;"
   placeholders="1"
-  name="示例名称">
+  name="Example Name">
   <mxGeometry x="100" y="300" width="150" height="60" as="geometry"/>
 </mxCell>
 ```
 
-**系统占位符**：`%id%`, `%value%`, `%parent%`, `%source%`, `%target%`, `%width%`, `%height%` 等
+**System placeholders:** `%id%`, `%value%`, `%parent%`, `%source%`, `%target%`, `%width%`, `%height%`, etc.
 
-## 5.7 连接点控制（Connection Constraints）
+## 5.7 Connection Point Control
 
-通过 `exitX/Y` 和 `entryX/Y` 控制边的连接位置。
+Control edge connection positions via `exitX/Y` and `entryX/Y`.
 
 ```xml
 <mxCell id="edge1" edge="1" parent="1" source="node1" target="node2"
@@ -544,31 +544,27 @@ key1=value1;key2=value2;key3=value3;
 </mxCell>
 ```
 
-**说明**：
-- `exitX=1;exitY=0.5`：从源节点右侧中点出发
-- `entryX=0;entryY=0.5`：从目标节点左侧中点进入
-- 值范围为 0-1，表示相对位置
+**Description:**
+- `exitX=1;exitY=0.5`: Exit from the center of the right side of source node
+- `entryX=0;entryY=0.5`: Enter at the center of the left side of target node
+- Value range is 0-1, indicating relative position
 
-**说明**：
-- `exitX=1;exitY=0.5`：从源节点右侧中点出发
-- `entryX=0;entryY=0.5`：从目标节点左侧中点进入
+## 5.8 Layers
 
-## 5.7 图层（Layers）
-
-### 5.7.1 创建图层
+### 5.8.1 Creating Layers
 
 ```xml
-<!-- 图层容器 -->
-<mxCell id="layer1" value="背景层" vertex="1" parent="0"
+<!-- Layer container -->
+<mxCell id="layer1" value="Background Layer" vertex="1" parent="0"
   style="locked=1;"
   visible="1">
   <mxGeometry x="0" y="0" width="0" height="0" as="geometry"/>
 </mxCell>
 
-<!-- 默认图层 -->
+<!-- Default layer -->
 <mxCell id="1" parent="0"/>
 
-<!-- 背景层中的元素 -->
+<!-- Elements in background layer -->
 <mxCell id="bg1" value="" vertex="1" parent="layer1"
   style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=none;">
   <mxGeometry x="0" y="0" width="827" height="1169" as="geometry"/>
@@ -577,212 +573,212 @@ key1=value1;key2=value2;key3=value3;
 
 ---
 
-# 六、格式检查
+# 6. Format Checking
 
-- 生成的xml格式的drawio文件不应该包含任何XML注释（`<!-- -->`），否则文件无法正常显示。
-- 注意ID名称，避免命名空间冲突:"Ensure all mxCell IDs are prefixed with 'cell_' to avoid JavaScript reserved word conflicts (e.g., use 'cell_constructor' instead of 'constructor')."
+- Generated drawio files in XML format should not contain any XML comments (`<!-- -->`), otherwise the file will not display properly.
+- Pay attention to ID naming to avoid namespace conflicts: "Ensure all mxCell IDs are prefixed with 'cell_' to avoid JavaScript reserved word conflicts (e.g., use 'cell_constructor' instead of 'constructor')."
 
 ---
 
-# 七、XML与界面操作对应关系及导入导出
+# 7. XML to UI Operation Correspondence and Import/Export
 
-## 7.1 XML与界面操作对应关系
+## 7.1 XML to UI Operation Correspondence
 
-### 7.1.1 基本元素对应
+### 7.1.1 Basic Element Correspondence
 
-| 界面操作 | XML元素 | 属性变化 |
+| UI Operation | XML Element | Attribute Change |
 |----------|---------|----------|
-| 插入矩形 | mxCell | vertex="1", style包含shape=rectangle |
-| 插入椭圆 | mxCell | vertex="1", style包含ellipse |
-| 绘制连接线 | mxCell | edge="1", source/target指向节点ID |
-| 添加文本 | mxCell | value属性存储文本内容 |
-| 移动元素 | mxGeometry | x/y坐标变化 |
-| 调整大小 | mxGeometry | width/height变化 |
-| 设置颜色 | style | fillColor/strokeColor变化 |
-| 分组操作 | parent属性 | 子元素parent指向分组ID |
+| Insert rectangle | mxCell | vertex="1", style contains shape=rectangle |
+| Insert ellipse | mxCell | vertex="1", style contains ellipse |
+| Draw connector | mxCell | edge="1", source/target point to node IDs |
+| Add text | mxCell | value attribute stores text content |
+| Move element | mxGeometry | x/y coordinate change |
+| Resize | mxGeometry | width/height change |
+| Set color | style | fillColor/strokeColor change |
+| Group operation | parent attribute | Child element parent points to group ID |
 
-### 7.1.2 样式对应
+### 7.1.2 Style Correspondence
 
-| 界面设置 | style属性 | 示例值 |
+| UI Setting | style attribute | Example Value |
 |----------|-----------|--------|
-| 填充颜色 | fillColor | #dae8fc, #FF0000 |
-| 边框颜色 | strokeColor | #6c8ebf, none |
-| 边框宽度 | strokeWidth | 1, 2, 3 |
-| 字体大小 | fontSize | 12, 14, 16 |
-| 字体颜色 | fontColor | #333333 |
-| 圆角程度 | arcSize | 10, 20, 50 |
-| 阴影效果 | shadow | 0, 1 |
+| Fill color | fillColor | #dae8fc, #FF0000 |
+| Stroke color | strokeColor | #6c8ebf, none |
+| Stroke width | strokeWidth | 1, 2, 3 |
+| Font size | fontSize | 12, 14, 16 |
+| Font color | fontColor | #333333 |
+| Corner radius | arcSize | 10, 20, 50 |
+| Shadow effect | shadow | 0, 1 |
 
-### 7.1.3 高级功能对应
+### 7.1.3 Advanced Feature Correspondence
 
-| 界面功能 | XML实现方式 |
+| UI Function | XML Implementation |
 |----------|-------------|
-| 折叠/展开 | collapsed属性，collapsible=1样式 |
-| 超链接 | link属性 |
-| 工具提示 | tooltip属性 |
-| 占位符 | placeholders="1" + 自定义属性 |
-| 图层 | 不同的parent容器 |
-| 对齐辅助线 | guides=1 (mxGraphModel属性) |
-| 网格 | grid=1, gridSize=10 |
+| Fold/Expand | collapsed attribute, collapsible=1 style |
+| Hyperlink | link attribute |
+| Tooltip | tooltip attribute |
+| Placeholder | placeholders="1" + custom attributes |
+| Layer | Different parent containers |
+| Alignment guides | guides=1 (mxGraphModel attribute) |
+| Grid | grid=1, gridSize=10 |
 
-## 7.2 导入导出注意事项
+## 7.2 Import/Export Notes
 
-### 7.2.1 导入XML到draw.io
+### 7.2.1 Importing XML into draw.io
 
-**方式1：直接打开**
-1. 将XML保存为 `.drawio` 或 `.xml` 文件
-2. 在 draw.io 中选择 "文件" → "打开"
-3. 选择保存的XML文件
+**Method 1: Direct Open**
+1. Save XML as a `.drawio` or `.xml` file
+2. In draw.io, select "File" → "Open"
+3. Select the saved XML file
 
-**方式2：从文本导入**
-1. 在 draw.io 中选择 "调整图形" → "插入" → "高级" → "CSV"
-2. 或使用 "文件" → "导入自" → "设备"
+**Method 2: Import from Text**
+1. In draw.io, select "Arrange" → "Insert" → "Advanced" → "CSV"
+2. Or use "File" → "Import From" → "Device"
 
-**方式3：拖拽导入**
-直接将XML文件拖拽到 draw.io 编辑器中
+**Method 3: Drag and Drop Import**
+Directly drag the XML file into the draw.io editor
 
-### 7.2.2 从draw.io导出XML
+### 7.2.2 Exporting XML from draw.io
 
-**方式1：保存为文件**
-1. "文件" → "另存为"
-2. 选择位置保存为 `.drawio` 文件
+**Method 1: Save as File**
+1. "File" → "Save As"
+2. Select location and save as `.drawio` file
 
-**方式2：导出为XML**
-1. "文件" → "导出为" → "XML"
-2. 选择压缩或未压缩格式
+**Method 2: Export as XML**
+1. "File" → "Export As" → "XML"
+2. Choose compressed or uncompressed format
 
-**方式3：查看源代码**
-1. "其他" → "编辑绘图" → "源代码"
-2. 直接复制XML内容
+**Method 3: View Source Code**
+1. "Extras" → "Edit Diagram" → "Source"
+2. Directly copy XML content
 
-### 7.2.3 注意事项
+### 7.2.3 Precautions
 
-#### 1. ID唯一性
-- 所有 mxCell 元素的 id 必须在整个文档中唯一
-- 建议ID格式：前缀+数字（如 node1, edge1, group1）
-- 避免使用特殊字符和空格
+#### 1. ID Uniqueness
+- All mxCell element IDs must be unique throughout the document
+- Recommended ID format: prefix + number (e.g., node1, edge1, group1)
+- Avoid using special characters and spaces
 
-#### 2. 父级关系
-- 根节点 id="0" 和默认容器 id="1" 必须存在
-- 所有图形元素的 parent 应指向 "1" 或其他有效容器
-- 错误的 parent 会导致元素不可见或位置异常
+#### 2. Parent Relationship
+- Root node id="0" and default container id="1" must exist
+- All graphic elements' parent should point to "1" or other valid container
+- Incorrect parent causes elements to be invisible or have abnormal positions
 
-#### 3. 编码问题
-- XML文件应使用 UTF-8 编码
-- 特殊字符（如 <, >, &）应使用 HTML 实体编码
-- 换行符使用 `&#xa;` 表示
+#### 3. Encoding Issues
+- XML files should use UTF-8 encoding
+- Special characters (such as <, >, &) should use HTML entity encoding
+- Use `&#xa;` for line breaks
 
-#### 4. 坐标系统
-- 坐标原点 (0,0) 在左上角
-- X轴向右增加，Y轴向下增加
-- 单位是像素
+#### 4. Coordinate System
+- Coordinate origin (0,0) is at top-left
+- X axis increases rightward, Y axis increases downward
+- Unit is pixels
 
-#### 5. 样式语法
-- 样式字符串以分号分隔
-- 布尔值使用 0 和 1
-- 颜色使用 #RRGGBB 格式
+#### 5. Style Syntax
+- Style strings are semicolon-separated
+- Boolean values use 0 and 1
+- Colors use #RRGGBB format
 
-#### 6. 兼容性
-- 不同版本的 draw.io 可能支持不同的样式属性
-- 建议测试导入后的显示效果
-- 复杂图形可能在不同版本间有差异
+#### 6. Compatibility
+- Different versions of draw.io may support different style attributes
+- Recommended to test display effect after import
+- Complex graphics may have differences between versions
 
-#### 7. 压缩格式
-- draw.io 支持压缩的XML格式（base64编码）
-- 压缩格式文件更小，但不可读
-- 程序化生成建议使用未压缩格式
+#### 7. Compressed Format
+- draw.io supports compressed XML format (base64 encoded)
+- Compressed format files are smaller but unreadable
+- Programmatic generation should use uncompressed format
 
-### 7.2.4 程序化生成建议
+### 7.2.4 Programmatic Generation Recommendations
 
-#### 最佳实践
+#### Best Practices
 
-1. **模板化生成**
+1. **Template-based Generation**
 ```python
-# 伪代码示例
+# Pseudo-code example
 def create_node(id, value, x, y, width, height, style):
     return f'''<mxCell id="{id}" value="{value}" vertex="1" parent="1" style="{style}">
   <mxGeometry x="{x}" y="{y}" width="{width}" height="{height}" as="geometry"/>
 </mxCell>'''
 ```
 
-2. **ID管理**
-- 使用计数器或UUID生成唯一ID
-- 维护ID映射表用于创建边
+2. **ID Management**
+- Use counters or UUIDs to generate unique IDs
+- Maintain ID mapping table for edge creation
 
-3. **样式管理**
-- 预定义样式模板
-- 使用样式继承减少重复
+3. **Style Management**
+- Predefined style templates
+- Use style inheritance to reduce duplication
 
-4. **验证检查**
-- 检查所有ID是否唯一
-- 验证parent引用是否有效
-- 确保几何属性为非负数
+4. **Validation Checks**
+- Check all IDs are unique
+- Verify parent references are valid
+- Ensure geometric attributes are non-negative
 
-5. **版本声明**
-- 在 mxfile 元素中包含版本信息
-- 注明生成工具和日期
+5. **Version Declaration**
+- Include version information in mxfile element
+- Note generation tool and date
 
 ---
 
-# 八、其他组织格式
+# 8. Other Organization Formats
 
-## 8.1 内容放置注意事项
+## 8.1 Content Placement Notes
 
-- **一个条目如果没有线与之相连，则为孤儿条目。孤儿条目仅能作为注释或者说明出现，不能作为内容主体。**
+- **An item without connecting lines is an orphan item. Orphan items can only appear as comments or descriptions, not as main content.**
 
-- **线与线之间不能交叉。**
+- **Lines cannot cross each other.**
 
-- **条目与条目之间不能交叉或者重叠。**
+- **Items cannot cross or overlap with each other.**
 
-- **线不能穿过条目。**
+- **Lines cannot pass through items.**
 
 
-# 九、附录：常用颜色参考
+# 9. Appendix: Common Color Reference
 
-## 9.1 标准颜色
+## 9.1 Standard Colors
 
-| 颜色名称 | 十六进制 | 用途建议 |
+| Color Name | Hexadecimal | Suggested Use |
 |----------|----------|----------|
-| 浅蓝 | #dae8fc | 通用节点、服务 |
-| 深蓝 | #6c8ebf | 边框、强调 |
-| 浅绿 | #d5e8d4 | 成功、正常状态 |
-| 深绿 | #82b366 | 边框、确认 |
-| 浅黄 | #fff2cc | 警告、注意 |
-| 深黄 | #d6b656 | 边框、警告 |
-| 浅红 | #f8cecc | 错误、危险 |
-| 深红 | #b85450 | 边框、错误 |
-| 浅紫 | #e1d5e7 | 数据、存储 |
-| 深紫 | #9673a6 | 边框、数据 |
-| 灰色 | #f5f5f5 | 背景、分组 |
-| 深灰 | #666666 | 边框、文字 |
+| Light Blue | #dae8fc | General nodes, services |
+| Dark Blue | #6c8ebf | Borders, emphasis |
+| Light Green | #d5e8d4 | Success, normal state |
+| Dark Green | #82b366 | Borders, confirmation |
+| Light Yellow | #fff2cc | Warning, attention |
+| Dark Yellow | #d6b656 | Borders, warning |
+| Light Red | #f8cecc | Error, danger |
+| Dark Red | #b85450 | Borders, error |
+| Light Purple | #e1d5e7 | Data, storage |
+| Dark Purple | #9673a6 | Borders, data |
+| Gray | #f5f5f5 | Background, grouping |
+| Dark Gray | #666666 | Borders, text |
 
-## 9.2 语义配色方案
+## 9.2 Semantic Color Schemes
 
-| 语义 | 填充色 | 边框色 |
+| Semantic | Fill Color | Border Color |
 |------|--------|--------|
-| 输入/源 | #dae8fc | #6c8ebf |
-| 处理/转换 | #d5e8d4 | #82b366 |
-| 输出/目标 | #e1d5e7 | #9673a6 |
-| 决策 | #fff2cc | #d6b656 |
-| 异常/错误 | #f8cecc | #b85450 |
-| 外部系统 | #f5f5f5 | #666666 |
+| Input/Source | #dae8fc | #6c8ebf |
+| Processing/Transform | #d5e8d4 | #82b366 |
+| Output/Target | #e1d5e7 | #9673a6 |
+| Decision | #fff2cc | #d6b656 |
+| Exception/Error | #f8cecc | #b85450 |
+| External System | #f5f5f5 | #666666 |
 
 ---
 
-# 十、总结
+# 10. Summary
 
-本文档详细说明了 draw.io XML 格式的完整规范，包括：
+This document provides detailed explanations of draw.io XML format specifications, including:
 
-1. **文件结构**：从 mxfile 到 mxCell 的层级关系
-2. **核心元素**：mxGraphModel、mxCell、mxGeometry 的完整属性说明
-3. **图形元素**：基本形状、连接线、UML元素、流程图元素的XML表示
-4. **样式系统**：style属性的语法规则和常用键值对
-5. **高级功能**：分组、折叠、超链接、工具提示的实现方式
-6. **完整示例**：5个不同场景的XML示例
-7. **导入导出**：XML与界面操作的对应关系和注意事项
+1. **File Structure:** Hierarchical relationships from mxfile to mxCell
+2. **Core Elements:** Complete attribute descriptions for mxGraphModel, mxCell, mxGeometry
+3. **Graphic Elements:** XML representations of basic shapes, connectors, UML elements, flowchart elements
+4. **Style System:** Syntax rules and common key-value pairs for style attributes
+5. **Advanced Features:** Implementation methods for grouping, folding, hyperlinks, tooltips
+6. **Complete Examples:** 5 XML examples for different scenarios
+7. **Import/Export:** Correspondence between XML and UI operations and precautions
 
-掌握这些知识后，开发人员可以：
-- 程序化生成复杂的 draw.io 图形
-- 批量转换其他格式为 draw.io XML
-- 自动化图形生成和修改流程
-- 构建基于 draw.io 的可视化工具
+After mastering this knowledge, developers can:
+- Programmatically generate complex draw.io graphics
+- Batch convert other formats to draw.io XML
+- Automate graphic generation and modification workflows
+- Build visualization tools based on draw.io

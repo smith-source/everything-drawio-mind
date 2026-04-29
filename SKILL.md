@@ -1,55 +1,55 @@
 ---
 name: drawio-graph-pipeline
-description: 
-  Drawio格式、可视化xml文件生成。Drawio图谱处理流水线主控制器。协调逻辑整理、格式转换、美化、元素位置调整四个子skill，将原始Agent输出转换为结构清晰、格式规范、视觉美观的XML文档,可以使用drawio直接打开预览。适用于报告生成、文档整理、内容发布等场景。
-keywords: drawio, graph, drawio-graph, 可视化
+description:
+  Drawio format, visualized XML file generation. Main controller for Drawio graph processing pipeline. Coordinates four sub-skills: logic organization, format conversion, beautification, and element position adjustment. Converts original Agent output into structured, properly formatted, and visually appealing XML documents that can be directly opened and previewed in drawio. Suitable for report generation, document organization, content publishing, and other scenarios.
+keywords: drawio, graph, drawio-graph, visualization
 ---
 
-# Drawio Graph Pipeline - 图谱处理流水线  
+# Drawio Graph Pipeline - Graph Processing Pipeline
 
-## 使用场景
+## Usage Scenarios
 
-当你需要将AI生成的原始内容转换为专业、结构化、可直接发布的Drawio图谱格式时，使用本pipeline。
+Use this pipeline when you need to convert AI-generated original content into professional, structured, and directly publishable Drawio graph format.
 
-## 工作流程
+## Workflow
 
-### Step 1: 输入分析
-- 分析用户提供的原始内容类型和结构
-- 识别内容主题、层级关系、关键信息点
-- 确定输出目标（Drawio图谱类型、受众、风格）
+### Step 1: Input Analysis
+- Analyze the type and structure of the original content provided by the user
+- Identify the content theme, hierarchical relationships, and key information points
+- Determine output goals (Drawio graph type, audience, style)
 
-### Step 2: 逻辑整理（REQUIRED SUB-SKILL）
-- **REQUIRED SUB-SKILL:** 使用 logic-organizer skill
-- 将原始内容输入 logic-organizer
-- 获取层级清晰、逻辑严密的结构化文本
+### Step 2: Logic Organization (REQUIRED SUB-SKILL)
+- **REQUIRED SUB-SKILL:** Use logic-organizer skill
+- Input the original content into logic-organizer
+- Obtain structured text with clear hierarchy and rigorous logic
 
-### Step 3: 格式转换（REQUIRED SUB-SKILL）
-- **REQUIRED SUB-SKILL:** 使用 drawio-format-adapter skill
-- 将逻辑整理后的内容转换为标准XML格式
-- 确保标签语义正确、嵌套规范
+### Step 3: Format Conversion (REQUIRED SUB-SKILL)
+- **REQUIRED SUB-SKILL:** Use drawio-format-adapter skill
+- Convert the logically organized content into standard XML format
+- Ensure correct tag semantics and standardized nesting
 
-### Step 4: 美化渲染（REQUIRED SUB-SKILL）
-- **REQUIRED SUB-SKILL:** 使用 drawio-xml-beautifier skill
-- 为XML添加视觉美化元素（CSS样式、图标、配色）
-- 生成可直接预览或导出的最终Drawio图谱XML文件
+### Step 4: Beautification and Rendering (REQUIRED SUB-SKILL)
+- **REQUIRED SUB-SKILL:** Use drawio-xml-beautifier skill
+- Add visual beautification elements to XML (CSS styles, icons, color schemes)
+- Generate the final Drawio graph XML file that can be directly previewed or exported
 
-### Step 5: 元素位置调整（REQUIRED SUB-SKILL）
-- **REQUIRED SUB-SKILL:** 使用 drawio-position-adjuster skill
-- 调整XML文件中元素的位置，确保布局美观、符合预期
+### Step 5: Element Position Adjustment (REQUIRED SUB-SKILL)
+- **REQUIRED SUB-SKILL:** Use drawio-position-adjuster skill
+- Adjust the position of elements in the XML file to ensure beautiful layout that meets expectations
 
-### Step 6: 输出交付
-- 提供完整的XML文件
-- 说明使用方法和后续编辑建议
+### Step 6: Output Delivery
+- Provide complete XML files
+- Explain usage methods and follow-up editing suggestions
 
-## 输入要求
+## Input Requirements
 
-- 原始Agent输出文本（任意格式）
-- 可选：目标文档类型（报告/手册/指南/演示文稿）
-- 可选：风格偏好（商务/学术/简约/活泼）
+- Original Agent output text (any format)
+- Optional: Target document type (report/manual/guide/presentation)
+- Optional: Style preference (business/academic/simple/lively)
 
-## 输出规范
+## Output Specifications
 
-最终输出为`.xml`文件，包含：
-- 语义化标签结构
-- 内嵌样式定义
-- 响应式布局支持
+The final output is a `.xml` file containing:
+- Semantic tag structure
+- Embedded style definitions
+- Responsive layout support

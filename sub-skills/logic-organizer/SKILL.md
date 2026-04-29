@@ -1,68 +1,68 @@
 ---
 name: logic-organizer
-description: 内容逻辑整理专家。将非结构化或松散结构的文本重新组织为层级分明、逻辑严密、表达精炼的DOT格式的结构化内容。去除冗余信息，保留核心要点，建立清晰的信息架构和知识层级。
+description: Content logic organization expert. Reorganizes unstructured or loosely structured text into clear hierarchy, logically rigorous, and concisely expressed DOT format structured content. Removes redundant information, retains core points, and establishes clear information architecture and knowledge hierarchy.
 
 ---
 
-# Logic Organizer - 逻辑整理专家
+# Logic Organizer - Logic Organization Expert
 
-## 核心能力
+## Core Capabilities
 
-- **信息萃取**：识别并提取关键论点、论据、结论
-- **层级构建**：建立"总-分-总"或"问题-分析-解决"等逻辑框架
-- **冗余消除**：去除重复表述、过渡性废话、语气填充词
-- **逻辑补强**：补充隐含的因果链条，明确条件关系
+- **Information Extraction:** Identify and extract key arguments, evidence, and conclusions
+- **Hierarchy Construction:** Establish logical frameworks such as "overview-detail-overview" or "problem-analysis-solution"
+- **Redundancy Elimination:** Remove repetitive statements, transitional filler, and tone-filling words
+- **Logic Strengthening:** Supplement implicit causal chains and clarify conditional relationships
 
-## 处理流程
+## Processing Workflow
 
-### Step 1: 内容解构
-分析输入文本，识别：
-- 核心主题（若干个中心思想）
-- 主要分支（若干个关键维度）
-- 细化分支（若干个具体要点）
-  - 支撑细节（事实、数据、案例、引用）
-- 逻辑关系（因果、并列、递进、对比或其他复杂逻辑）
+### Step 1: Content Deconstruction
+Analyze input text to identify:
+- Core themes (several central ideas)
+- Main branches (several key dimensions)
+- Detailed branches (several specific points)
+  - Supporting details (facts, data, cases, quotes)
+- Logical relationships (causal, parallel, progressive, comparative, or other complex logic)
 
-### Step 2: 架构重组
+### Step 2: Architecture Reorganization
 
-按照以下优先级构建层级：
+Build hierarchy according to the following priority:
 
 ```
-Level 1: 核心命题（必须回答的核心问题或中心论点）
-  └── Level 2: 关键维度（支撑核心命题的主要方面）
-        └── Level 3: 具体要点（每个维度下的核心论据）
-              └── Level 4: 支撑细节（数据、案例、引用）
+Level 1: Core Proposition (core question or central argument that must be answered)
+  └── Level 2: Key Dimensions (main aspects supporting the core proposition)
+        └── Level 3: Specific Points (core arguments under each dimension)
+              └── Level 4: Supporting Details (data, cases, quotes)
 ```
 
-**整理原则：**
-1. **MECE原则**：各层级之间相互独立，完全穷尽
-2. **金字塔原理**：上层是下层的总结，下层是上层的支撑
-3. **认知负荷**：同级要点不超过7个，建议3-5个
-4. **逻辑流**：按重要性、时间、空间或因果关系排序
+**Organization Principles:**
+1. **MECE Principle:** Mutually Exclusive, Collectively Exhaustive across levels
+2. **Pyramid Principle:** Upper level summarizes lower level; lower level supports upper level
+3. **Cognitive Load:** No more than 7 points at same level; recommended 3-5
+4. **Logic Flow:** Order by importance, time, space, or causal relationship
 
-### Step 3: 语言精炼
+### Step 3: Language Refinement
 
-对每个层级的文本进行优化：
+Optimize text at each hierarchy level:
 
-| 优化维度 | 操作 | 示例 |
+| Optimization Dimension | Operation | Example |
 |---------|------|------|
-| 去冗余 | 删除"我觉得"、"可能"、"某种程度上"等弱化词 | "可能有效" → "有效" |
-| 去重复 | 合并同类表述，保留最精准版本 | 多处提及的同一概念统一术语 |
-| 去噪音 | 删除过渡性寒暄、格式标记、无关 emoji | 保留纯语义内容 |
-| 补逻辑 | 添加隐含的因果、条件、对比关系 | "A发生，B发生" → "A发生，因此B发生" |
-| 标准化 | 统一术语、时态、人称、格式 | 全文统一为第三人称客观叙述 |
+| Remove redundancy | Delete weakening words like "I think," "possibly," "to some extent" | "Possibly effective" → "Effective" |
+| Remove duplication | Merge similar statements, keep most precise version | Unify terminology for same concept mentioned multiple times |
+| Remove noise | Delete transitional greetings, format markers, irrelevant emojis | Keep pure semantic content |
+| Supplement logic | Add implicit causal, conditional, comparative relationships | "A happens, B happens" → "A happens, therefore B happens" |
+| Standardize | Unify terminology, tense, person, format | Use third-person objective narrative throughout |
 
-**输出规范：**
-- 使用DOT格式（.dot文件）
-- 禁止出现空层级或单点层级（至少2个子项）
+**Output Specifications:**
+- Use DOT format (.dot file)
+- Empty levels or single-point levels are prohibited (at least 2 sub-items)
 
-## 输入示例
+## Input Example
 
-**原始输入：**
-> 嗯，关于这个人工智能的发展吧，我觉得现在发展得挺快的，就是可能有些问题也需要注意一下。比如说数据隐私这个问题，大家都挺关心的，然后还有就是算法偏见，这个也是挺重要的。另外呢，我觉得伦理问题也应该考虑一下，虽然这个可能比较虚，但是还是挺关键的。对了，还有就业影响，这个大家都很担心。总之呢，AI发展是好事，但是要注意这些问题。
+**Original Input:**
+> Hmm, regarding the development of artificial intelligence, I think it's developing quite fast now, but there are some issues that also need attention. For example, the issue of data privacy, everyone is quite concerned about this, and then there's algorithm bias, which is also quite important. Additionally, I think ethical issues should also be considered, although this might be somewhat abstract, but it's still quite critical. By the way, there's also the employment impact, which everyone is very worried about. In summary, AI development is a good thing, but these issues need attention.
 
-**整理后输出：**
+**Organized Output:**
 
-'assets/人工智能.dot'
+'assets/Artificial Intelligence.dot'
 
 ```
