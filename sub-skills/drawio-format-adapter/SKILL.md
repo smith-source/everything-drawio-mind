@@ -785,6 +785,8 @@ echo '<root><node attr="val">Context</node></root>' | xmllint --noout -
 
 If the XML format is correct, there will be no output. If there are format errors, xmllint will report the specific error and line number.Then you can fix the XML format according to the error message.
 
+After the XML format is fixed, you must use the xmllint tool to check the format again ** until there are no errors **. Only XML files that pass xmllint validation can be successfully imported into draw.io.
+
 ---
 
 # 10. Summary
