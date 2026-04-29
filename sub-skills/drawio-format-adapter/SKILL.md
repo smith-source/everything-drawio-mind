@@ -573,18 +573,11 @@ Control edge connection positions via `exitX/Y` and `entryX/Y`.
 
 ---
 
-# 6. Format Checking
+# 6. XML to UI Operation Correspondence and Import/Export
 
-- Generated drawio files in XML format should not contain any XML comments (`<!-- -->`), otherwise the file will not display properly.
-- Pay attention to ID naming to avoid namespace conflicts: "Ensure all mxCell IDs are prefixed with 'cell_' to avoid JavaScript reserved word conflicts (e.g., use 'cell_constructor' instead of 'constructor')."
+## 6.1 XML to UI Operation Correspondence
 
----
-
-# 7. XML to UI Operation Correspondence and Import/Export
-
-## 7.1 XML to UI Operation Correspondence
-
-### 7.1.1 Basic Element Correspondence
+### 6.1.1 Basic Element Correspondence
 
 | UI Operation | XML Element | Attribute Change |
 |----------|---------|----------|
@@ -597,7 +590,7 @@ Control edge connection positions via `exitX/Y` and `entryX/Y`.
 | Set color | style | fillColor/strokeColor change |
 | Group operation | parent attribute | Child element parent points to group ID |
 
-### 7.1.2 Style Correspondence
+### 6.1.2 Style Correspondence
 
 | UI Setting | style attribute | Example Value |
 |----------|-----------|--------|
@@ -609,7 +602,7 @@ Control edge connection positions via `exitX/Y` and `entryX/Y`.
 | Corner radius | arcSize | 10, 20, 50 |
 | Shadow effect | shadow | 0, 1 |
 
-### 7.1.3 Advanced Feature Correspondence
+### 6.1.3 Advanced Feature Correspondence
 
 | UI Function | XML Implementation |
 |----------|-------------|
@@ -621,9 +614,9 @@ Control edge connection positions via `exitX/Y` and `entryX/Y`.
 | Alignment guides | guides=1 (mxGraphModel attribute) |
 | Grid | grid=1, gridSize=10 |
 
-## 7.2 Import/Export Notes
+## 6.2 Import/Export Notes
 
-### 7.2.1 Importing XML into draw.io
+### 6.2.1 Importing XML into draw.io
 
 **Method 1: Direct Open**
 1. Save XML as a `.drawio` or `.xml` file
@@ -637,7 +630,7 @@ Control edge connection positions via `exitX/Y` and `entryX/Y`.
 **Method 3: Drag and Drop Import**
 Directly drag the XML file into the draw.io editor
 
-### 7.2.2 Exporting XML from draw.io
+### 6.2.2 Exporting XML from draw.io
 
 **Method 1: Save as File**
 1. "File" → "Save As"
@@ -651,7 +644,7 @@ Directly drag the XML file into the draw.io editor
 1. "Extras" → "Edit Diagram" → "Source"
 2. Directly copy XML content
 
-### 7.2.3 Precautions
+### 6.2.3 Precautions
 
 #### 1. ID Uniqueness
 - All mxCell element IDs must be unique throughout the document
@@ -688,7 +681,7 @@ Directly drag the XML file into the draw.io editor
 - Compressed format files are smaller but unreadable
 - Programmatic generation should use uncompressed format
 
-### 7.2.4 Programmatic Generation Recommendations
+### 6.2.4 Programmatic Generation Recommendations
 
 #### Best Practices
 
@@ -718,11 +711,10 @@ def create_node(id, value, x, y, width, height, style):
 - Include version information in mxfile element
 - Note generation tool and date
 
----
 
-# 8. Other Organization Formats
+# 7. Other Organization Formats
 
-## 8.1 Content Placement Notes
+## 7.1 Content Placement Notes
 
 - **An item without connecting lines is an orphan item. Orphan items can only appear as comments or descriptions, not as main content.**
 
@@ -733,9 +725,9 @@ def create_node(id, value, x, y, width, height, style):
 - **Lines cannot pass through items.**
 
 
-# 9. Appendix: Common Color Reference
+# 8. Appendix: Common Color Reference
 
-## 9.1 Standard Colors
+## 8.1 Standard Colors
 
 | Color Name | Hexadecimal | Suggested Use |
 |----------|----------|----------|
@@ -752,7 +744,7 @@ def create_node(id, value, x, y, width, height, style):
 | Gray | #f5f5f5 | Background, grouping |
 | Dark Gray | #666666 | Borders, text |
 
-## 9.2 Semantic Color Schemes
+## 8.2 Semantic Color Schemes
 
 | Semantic | Fill Color | Border Color |
 |------|--------|--------|
@@ -762,6 +754,36 @@ def create_node(id, value, x, y, width, height, style):
 | Decision | #fff2cc | #d6b656 |
 | Exception/Error | #f8cecc | #b85450 |
 | External System | #f5f5f5 | #666666 |
+
+---
+
+# 9. Format Checking
+
+## 9.1 Generated drawio files in XML format should not contain any XML comments (`<!-- -->`), otherwise the file will not display properly.
+## 9.2 Pay attention to ID naming to avoid namespace conflicts: "Ensure all mxCell IDs are prefixed with 'cell_' to avoid JavaScript reserved word conflicts (e.g., use 'cell_constructor' instead of 'constructor')."
+
+## 9.3 Use xmllint tool for XML format validation
+
+### 9.3.1 Check Installation
+
+Use the following command to check if xmllint is installed:
+
+```bash
+chmod +x scripts/check_xmllint_install.sh
+bash scripts/check_xmllint_install.sh
+```
+### 9.3.2 Validate XML File
+
+Use the following command to validate the XML file:
+
+```bash
+# check the xml file
+xmllint --noout file_name.drawio
+# check the xml string
+echo '<root><node attr="val">Context</node></root>' | xmllint --noout -
+```
+
+If the XML format is correct, there will be no output. If there are format errors, xmllint will report the specific error and line number.Then you can fix the XML format according to the error message.
 
 ---
 

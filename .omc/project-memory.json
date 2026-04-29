@@ -74,8 +74,8 @@
   "hotPaths": [
     {
       "path": "sub-skills/drawio-format-adapter/SKILL.md",
-      "accessCount": 28,
-      "lastAccessed": 1777461315059,
+      "accessCount": 40,
+      "lastAccessed": 1777469039090,
       "type": "file"
     },
     {
@@ -94,6 +94,12 @@
       "path": "sub-skills/drawio-xml-beautifier/SKILL.md",
       "accessCount": 5,
       "lastAccessed": 1777461668755,
+      "type": "file"
+    },
+    {
+      "path": "sub-skills/drawio-format-adapter/scripts/check_format.sh",
+      "accessCount": 4,
+      "lastAccessed": 1777468180788,
       "type": "file"
     },
     {
