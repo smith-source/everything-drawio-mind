@@ -40,233 +40,81 @@ Choose appropriate layout style based on chart type:
 
 # 2. Element Size Adjustment
 
-## 2.1 Size Adjustment Principles
+## 2.1 Core Objective
+To eliminate the "Text Overflow" issue in `mxCell` nodes by dynamically calculating the optimal `width` and `height` based on string length, ensuring a professional and balanced visual layout.
 
-When adjusting element sizes, the following principles must be followed:
+## 2.2 Calculation Logic (The Geometry Formula)
 
-- **Text must be fully contained within element boundaries**
-- **Maintain adequate padding around text**
-- **Preserve aspect ratio for icon-based elements**
-- **Keep element sizes consistent within the same hierarchy level**
+The Agent must pre-process the `value` string to determine the `mxGeometry` attributes:
 
-## 2.2 Text Sizing Guidelines
+### A. Width Prediction
+$$Width = \max(BaseWidth, \min(MaxWidth, \text{CharCount} \times \text{FontSize} \times \text{Ratio}))$$
 
-### 2.2.1 Basic Size Requirements
+*   **BaseWidth**: Recommended **120**.
+*   **MaxWidth**: Recommended **280** (Force a line break if this limit is exceeded).
+*   **Ratio (Scaling Factor)**: 
+    *   **CJK Characters**: Use **1.0** (Full-width).
+    *   **Latin/Alphanumeric**: Use **0.6** (Average half-width).
+    *   **Mixed Text**: Use **0.8** as a safety buffer.
 
-| Text Content | Minimum Width | Minimum Height | Recommended Padding |
-|-------------|---------------|----------------|---------------------|
-| Short text (≤10 chars) | 100px | 40px | 10px horizontal, 8px vertical |
-| Medium text (11-20 chars) | 140px | 50px | 12px horizontal, 10px vertical |
-| Long text (21-30 chars) | 180px | 60px | 14px horizontal, 12px vertical |
-| Multi-line text | Calculate per line | Calculate per line | 12px horizontal, 10px vertical |
+### B. Height Prediction
+$$LineCount = \lceil (\text{CharCount} \times \text{FontSize} \times \text{Ratio}) / \text{Width} \rceil$$
+$$Height = \max(BaseHeight, (LineCount \times \text{LineHeight}) + \text{VerticalPadding})$$
 
-### 2.2.2 Font Size Considerations
+*   **BaseHeight**: Recommended **40** to **60**.
+*   **LineHeight**: Use `FontSize * 1.25`.
+*   **VerticalPadding**: Add **10~20** pixels for visual breathing room.
 
-| Font Size | Line Height | Recommended Element Height |
-|----------|-------------|----------------------------|
-| 10px | 14px | 40px minimum |
-| 12px | 17px | 50px minimum |
-| 14px | 20px | 60px minimum |
-| 16px | 23px | 70px minimum |
+---
 
-## 2.3 Calculation Methods
+## 2.3 XML Style Injection Standards
 
-### 2.3.1 Width Calculation
+Every generated `mxCell` style MUST include these four key-value pairs to ensure rendering consistency:
 
-```
-element_width = text_width + (padding_left * 2) + (border_width * 2)
+| Attribute | Value | Purpose |
+| :--- | :--- | :--- |
+| `html` | `1` | Enables HTML rendering for smart text wrapping. |
+| `whiteSpace` | `wrap` | **CRITICAL**: Forces text to wrap within the defined width. |
+| `overflow` | `hidden` | Prevents minor rendering artifacts from showing outside the box. |
+| `spacing` | `5` | Adds internal padding to prevent text from touching borders. |
 
-Where:
-- text_width: Approximate character count × font_size × 0.6 (for English)
-- padding_left: Recommended 12-16px
-- border_width: Usually 1-2px (accounted in strokeWidth)
-```
+---
 
-**Example:**
-```
-Text: "Process Data" (13 chars)
-Font size: 14px
-text_width ≈ 13 × 14 × 0.6 = 109.2px
-element_width = 109.2 + (12 × 2) = 133.2px
-Rounded to: 140px
-```
+## 2.4 Advanced Optimization Tips
 
-### 2.3.2 Height Calculation
+*   **Monospace for Precision**: For technical diagrams, use `fontFamily=JetBrains Mono, monospace;`. This makes character width prediction nearly 100% accurate.
+*   **Aspect Ratio Balancing**: If `LineCount > 4`, the Agent should prioritize increasing the `Width` rather than the `Height` to maintain an aesthetic rectangular proportion.
+*   **Character Escaping**: Always escape XML-sensitive characters:
+    *   `&` &rarr; `&amp;`
+    *   `<` &rarr; `&lt;`
+    *   `>` &rarr; `&gt;`
+*   **Alignment**: Always set `verticalAlign=middle;align=center;` to keep text perfectly centered as the box expands.
 
-**For single-line text:**
-```
-element_height = line_height + (padding_top * 2) + (border_width * 2)
+---
 
-Where:
-- line_height: font_size × 1.2 to 1.4
-- padding_top: Recommended 10-12px
-```
+## 2.5 Execution Example
 
-**For multi-line text:**
-```
-element_height = (line_count × line_height) + (padding_top × 2) +
-                 ((line_count - 1) × line_spacing)
-```
+**Input Content**: `"Vision-Language-Action (VLA) Model Optimization and Data Governance Strategies"`
 
-### 2.3.3 Multi-line Text Handling
+**❌ Unoptimized (Using Default Fixed Size)**:
+*   `width="100" height="40"`
+*   `style="rounded=1;"`
+*   **Result**: Text bleeds out horizontally; unreadable.
 
-When text contains line breaks (`&#xa;`):
-
+**✅ Optimized (Applying Dynamic Size Calculation from Section 2.2)**:
+*   **Analysis**: ~75 characters, FontSize 12.
+*   **Prediction**: Calculate dimensions using the formulas in Section 2.2, not fixed values.
+*   **Note**: Result will be approximately `width="220" height="80"` based on text length, but always calculate dynamically for accurate results.
+*   **XML Snippet**:
 ```xml
-<mxCell id="multiline" value="First Line&#xa;Second Line&#xa;Third Line" vertex="1" parent="1"
-  style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;spacingTop=10;spacingBottom=10;">
-  <mxGeometry x="100" y="100" width="160" height="90" as="geometry"/>
+<mxCell value="Vision-Language-Action (VLA) Model Optimization and Data Governance Strategies"
+        style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=5;spacingRight=5;verticalAlign=middle;align=center;"
+        vertex="1" parent="1">
+    <mxGeometry x="100" y="100" width="[calculated_from_text]" height="[calculated_from_text]" as="geometry" />
 </mxCell>
 ```
 
-**Calculation:**
-- Line count: 3
-- Font size: 14px, line height: 20px
-- Total text height: 3 × 20 = 60px
-- Line spacing: 4px × 2 = 8px
-- Padding: 10px × 2 = 20px
-- Total height: 60 + 8 + 20 = 88px → rounded to 90px
-
-## 2.4 Shape-Specific Size Considerations
-
-### 2.4.1 Rectangle/Square
-
-Standard rectangular elements can use calculated dimensions directly.
-
-**Example:**
-```xml
-<mxCell id="rect1" value="Processing Node" vertex="1" parent="1"
-  style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;spacingTop=10;spacingBottom=10;">
-  <mxGeometry x="100" y="100" width="150" height="50" as="geometry"/>
-</mxCell>
-```
-
-### 2.4.2 Rhombus (Diamond)
-
-Rhombus shapes need extra width and height to accommodate diagonal text layout:
-
-```
-rhombus_width = calculated_width × 1.5
-rhombus_height = calculated_height × 1.3
-```
-
-**Example:**
-```xml
-<mxCell id="decision1" value="Decision?" vertex="1" parent="1"
-  style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=12;spacingBottom=12;">
-  <mxGeometry x="100" y="100" width="120" height="80" as="geometry"/>
-</mxCell>
-```
-
-### 2.4.3 Ellipse/Circle
-
-For ellipse shapes with centered text:
-
-```
-ellipse_width = calculated_width × 1.3
-ellipse_height = calculated_height × 1.2
-```
-
-For perfect circles:
-```
-circle_diameter = max(calculated_width, calculated_height) × 1.2
-```
-
-**Example:**
-```xml
-<mxCell id="start1" value="Start" vertex="1" parent="1"
-  style="ellipse;aspect=fixed;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;spacingTop=10;spacingBottom=10;">
-  <mxGeometry x="100" y="100" width="80" height="80" as="geometry"/>
-</mxCell>
-```
-
-### 2.4.4 Cylinder (Database)
-
-Cylinder shapes require extra height for the top ellipse effect:
-
-```
-cylinder_height = calculated_height × 1.2
-cylinder_width = calculated_width × 1.1
-```
-
-**Example:**
-```xml
-<mxCell id="db1" value="Database" vertex="1" parent="1"
-  style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;spacingTop=12;spacingBottom=12;">
-  <mxGeometry x="100" y="100" width="100" height="80" as="geometry"/>
-</mxCell>
-```
-
-## 2.5 Spacing Style Attributes
-
-Use these style attributes to control internal spacing:
-
-| Attribute | Description | Recommended Values |
-|-----------|-------------|-------------------|
-| `spacing` | All-around spacing | 8-12px |
-| `spacingTop` | Top padding | 10-14px |
-| `spacingBottom` | Bottom padding | 10-14px |
-| `spacingLeft` | Left padding | 12-16px |
-| `spacingRight` | Right padding | 12-16px |
-| `whiteSpace` | Text wrapping | `wrap` for multi-line, `nowrap` for single-line |
-
-**Example usage:**
-```xml
-style="spacing=10;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=12;whiteSpace=wrap;"
-```
-
-## 2.6 Automatic Size Adjustment Workflow
-
-### 2.6.1 Size Verification Process
-
-1. **Analyze text content**
-   - Count characters and lines
-   - Identify font size and style
-   - Check for special characters (Chinese characters may need more space)
-
-2. **Calculate minimum dimensions**
-   - Apply width calculation formula
-   - Apply height calculation formula
-   - Add shape-specific multipliers
-
-3. **Adjust element dimensions**
-   - Update `mxGeometry width` and `height`
-   - Ensure values are multiples of 10 (for grid alignment)
-   - Maintain minimum size constraints
-
-4. **Verify text containment**
-   - Ensure no text overflow
-   - Check vertical alignment
-   - Validate horizontal alignment
-
-### 2.6.2 Common Size Issues and Solutions
-
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| Text cut off | Element too narrow | Increase width by 10-20px |
-| Text overflow | Element too short | Increase height by 10-20px |
-| Too much whitespace | Element oversized | Reduce dimensions by 10px |
-| Asymmetric spacing | Incorrect spacing attributes | Adjust spacingTop/Bottom/Left/Right |
-
-## 2.7 Example Size Adjustments
-
-### Before (Text Overflow):
-
-```xml
-<mxCell id="bad1" value="This is very long text that overflows the element" vertex="1" parent="1"
-  style="rounded=1;whiteSpace=wrap;html=1;">
-  <mxGeometry x="100" y="100" width="100" height="40" as="geometry"/>
-</mxCell>
-```
-
-### After (Properly Sized):
-
-```xml
-<mxCell id="good1" value="This is very long text&#xa;that overflows the element" vertex="1" parent="1"
-  style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=12;">
-  <mxGeometry x="100" y="100" width="220" height="80" as="geometry"/>
-</mxCell>
-```
+**Note**: Replace `[calculated_from_text]` with actual values calculated using the formulas in Section 2.2
 
 ---
 
@@ -279,9 +127,9 @@ Use standard grid system for layout to ensure even element spacing:
 ```
 Horizontal spacing = 180px
 Vertical spacing = 120px
-Node width = 140px (rectangle) or 160px (with text)
-Node height = 60px (rectangle) or 80px (rhombus)
 ```
+
+**Note:** Element dimensions (width and height) should be calculated dynamically based on text content as described in Section 2.
 
 ### 3.1.1 Calculation Formula
 
@@ -291,19 +139,19 @@ Node height = 60px (rectangle) or 80px (rhombus)
 ### 3.1.2 Example
 
 ```xml
-<!-- Row 1, Column 1 -->
+<!-- Row 1, Column 1 - dimensions calculated based on text content -->
 <mxCell id="n1" vertex="1" parent="1">
-  <mxGeometry x="40" y="40" width="140" height="60" as="geometry"/>
+  <mxGeometry x="40" y="40" width="[calculated]" height="[calculated]" as="geometry"/>
 </mxCell>
 
-<!-- Row 1, Column 2 -->
+<!-- Row 1, Column 2 - dimensions calculated based on text content -->
 <mxCell id="n2" vertex="1" parent="1">
-  <mxGeometry x="220" y="40" width="140" height="60" as="geometry"/>
+  <mxGeometry x="220" y="40" width="[calculated]" height="[calculated]" as="geometry"/>
 </mxCell>
 
-<!-- Row 2, Column 1 -->
+<!-- Row 2, Column 1 - dimensions calculated based on text content -->
 <mxCell id="n3" vertex="1" parent="1">
-  <mxGeometry x="40" y="160" width="140" height="60" as="geometry"/>
+  <mxGeometry x="40" y="160" width="[calculated]" height="[calculated]" as="geometry"/>
 </mxCell>
 ```
 
@@ -326,12 +174,17 @@ Level 2: Grandchild nodes
 
 ### 3.2.2 Rhombus Node Special Handling
 
-Rhombus (decision) nodes need more horizontal space:
-```
-Rhombus width = 140px
-Rhombus height = 80px
-Vertical space reserved = 100px
-```
+Rhombus (decision) nodes need extra width and height based on text content:
+
+**Size Multipliers for Rhombus:**
+- Width multiplier: 1.5x (calculate from text width, then multiply by 1.5)
+- Height multiplier: 1.3x (calculate from text height, then multiply by 1.3)
+- Vertical space reserved: Ensure at least 100px between rhombus and next row
+
+**Example:**
+If text requires width=120px and height=50px:
+- Rhombus width = 120 × 1.5 = 180px
+- Rhombus height = 50 × 1.3 = 65px
 
 ## 3.3 Tree Layout
 
@@ -381,7 +234,7 @@ Elements within containers use coordinates relative to the container:
 
 <!-- Elements within container: coordinates relative to group1 -->
 <mxCell id="child1" vertex="1" parent="group1">
-  <mxGeometry x="20" y="40" width="100" height="60" as="geometry"/>
+  <mxGeometry x="20" y="40" width="[calculated]" height="[calculated]" as="geometry"/>
 </mxCell>
 ```
 
@@ -404,7 +257,7 @@ Child element y coordinate >= startSize + padding
 
 <!-- Elements within swimlane -->
 <mxCell id="lane1-n1" vertex="1" parent="swimlane1">
-  <mxGeometry x="20" y="40" width="100" height="60" as="geometry"/>
+  <mxGeometry x="20" y="40" width="[calculated]" height="[calculated]" as="geometry"/>
 </mxCell>
 ```
 
