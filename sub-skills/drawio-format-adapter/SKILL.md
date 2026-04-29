@@ -580,6 +580,7 @@ key1=value1;key2=value2;key3=value3;
 # 六、格式检查
 
 - 生成的xml格式的drawio文件不应该包含任何XML注释（`<!-- -->`），否则文件无法正常显示。
+- 注意ID名称，避免命名空间冲突:"Ensure all mxCell IDs are prefixed with 'cell_' to avoid JavaScript reserved word conflicts (e.g., use 'cell_constructor' instead of 'constructor')."
 
 ---
 
