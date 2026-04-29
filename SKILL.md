@@ -1,7 +1,7 @@
 ---
 name: drawio-graph-pipeline
 description:
-  Drawio format, visualized XML file generation. Main controller for Drawio graph processing pipeline. Coordinates four sub-skills: logic organization, format conversion, beautification, and element position adjustment. Converts original Agent output into structured, properly formatted, and visually appealing XML documents that can be directly opened and previewed in drawio. Suitable for report generation, document organization, content publishing, and other scenarios.
+  Drawio format, visualized XML file generation. Main controller for Drawio graph processing pipeline. Coordinates four sub-skills: logic organization, format conversion, element position adjustment and beautification. Converts original Agent output into structured, properly formatted, and visually appealing XML documents that can be directly opened and previewed in drawio. Suitable for report generation, document organization, content publishing, and other scenarios.
 keywords: drawio, graph, drawio-graph, visualization
 ---
 
@@ -28,14 +28,15 @@ Use this pipeline when you need to convert AI-generated original content into pr
 - Convert the logically organized content into standard XML format
 - Ensure correct tag semantics and standardized nesting
 
-### Step 4: Beautification and Rendering (REQUIRED SUB-SKILL)
+### Step 4: Element Position Adjustment (REQUIRED SUB-SKILL)
+- **REQUIRED SUB-SKILL:** Use drawio-position-adjuster skill
+- Adjust the position of elements in the XML file to ensure beautiful layout that meets expectations
+- Adjust the size of elements to ensure the overall balance of the graph
+
+### Step 5: Beautification and Rendering (REQUIRED SUB-SKILL)
 - **REQUIRED SUB-SKILL:** Use drawio-xml-beautifier skill
 - Add visual beautification elements to XML (CSS styles, icons, color schemes)
 - Generate the final Drawio graph XML file that can be directly previewed or exported
-
-### Step 5: Element Position Adjustment (REQUIRED SUB-SKILL)
-- **REQUIRED SUB-SKILL:** Use drawio-position-adjuster skill
-- Adjust the position of elements in the XML file to ensure beautiful layout that meets expectations
 
 ### Step 6: Output Delivery
 - Provide complete XML files
