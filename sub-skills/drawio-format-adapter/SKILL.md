@@ -8,7 +8,7 @@ description: draw.io XML 格式适配器。将逻辑整理后的内容转换为�
 
 本文档详细说明 draw.io XML 文件的结构、语法规则及使用方法，便于开发人员理解和使用 draw.io 的 XML 格式进行图形的程序化生成与修改。
 
-> **重要提示**：本文档重点说明XML文件结构和核心元素属性。详细的样式属性、HTML标签使用、边连接方式、容器分组、图层管理等内容请参考 [reference/xml-reference.md](../../reference/xml-reference.md)。
+> **重要提示**：本文档重点说明XML文件结构和核心元素属性。首先阅读 [reference/xml-reference.md](../../reference/xml-reference.md)。详细的样式属性、HTML标签使用、边连接方式、容器分组、图层管理等内容请参考 [reference/xml-reference.md](../../reference/xml-reference.md)。
 
 ---
 
@@ -574,6 +574,12 @@ key1=value1;key2=value2;key3=value3;
   <mxGeometry x="0" y="0" width="827" height="1169" as="geometry"/>
 </mxCell>
 ```
+
+---
+
+# 六、格式检查
+
+- 生成的xml格式的drawio文件不应该包含任何XML注释（`<!-- -->`），否则文件无法正常显示。
 
 ---
 
