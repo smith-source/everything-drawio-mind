@@ -50,8 +50,8 @@ logs/
 Thumbs.db
 
 # Claude specific
-.marscode/
-.omc/
+.marscode/*
+.omc/*
 *.session
 
 # Debug
